@@ -30,7 +30,8 @@ Owner talks Turkish (reply to him in Turkish); all video content is English.
    nothing important hidden behind captions), then render the full video and check duration ≤ 59 s.
 6. Commit only source files (never `build/`), append the episode to `topics.md`, push to `main`.
 7. Tell the owner (Turkish, short): topic, why it should do well, and that the video will appear under Releases
-   in ~15 min.
+   in ~15 min. Remind him to schedule it for **18:30 Istanbul time** (his fixed daily slot) and give the cover frame
+   time (second) to pick.
 
 ## Rules
 - No copyrighted music/characters/logos. Music is synthesized in make.py.
