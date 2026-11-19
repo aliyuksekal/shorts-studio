@@ -1,22 +1,63 @@
 {
   "id": "001-moon-2x-closer",
   "format": "what-if",
-  "title": "What If the Moon Was 2x Closer? 🌕",
-  "description": "What would happen if the Moon suddenly orbited at half its current distance? Bigger, brighter nights, tides 8x stronger, 10-day months and much longer total solar eclipses.\n\nTidal force scales with 1/distance³, so halving the distance makes tides 2³ = 8x stronger. Orbital period scales with distance^1.5 (Kepler's third law), so the month shrinks to about 10 days.\n\n#whatif #space #moon #science #shorts",
-  "tags": ["what if", "moon", "space", "science", "tides", "eclipse", "astronomy", "physics", "shorts", "3d animation"],
+  "title": "What If the Moon Was 2x Closer to Earth? 🌕",
+  "description": "What would happen if the Moon was twice as close to Earth? 🌕 In this 3D animation we cut the Moon's distance in half — from 384,400 km to 192,200 km — and see what changes.\n\n• The Moon looks 2x wider and covers 4x more sky\n• Full moon nights get about 4x brighter\n• Tides become 8x stronger (tidal force ∝ 1/distance³)\n• A month lasts only ~10 days (Kepler's third law)\n• Solar eclipses become total and last much longer\n\nWould you survive on that Earth? Tell me in the comments 👇\nSubscribe to Scale Lab for daily 3D science: how big, how deep, what if.\n\n#whatif #moon #space #science #shorts",
+  "tags": [
+    "what if the moon was closer",
+    "moon closer to earth",
+    "what if the moon was 2x closer",
+    "moon",
+    "earth and moon",
+    "tides",
+    "tidal force",
+    "solar eclipse",
+    "total eclipse",
+    "space",
+    "astronomy",
+    "science",
+    "physics",
+    "what if",
+    "scale lab",
+    "3d animation",
+    "science shorts",
+    "space facts",
+    "moon facts",
+    "shorts"
+  ],
   "category_id": "28",
   "voice": "en-US-AndrewMultilingualNeural",
   "rate": "+6%",
   "music": "space",
   "segments": [
-    { "text": "What if the Moon was suddenly twice as close to Earth?", "pause": 0.4 },
-    { "text": "Today, it orbits about 384,000 kilometers away. Let's cut that in half." },
-    { "text": "First, look up. The Moon would look twice as wide, and cover four times more sky." },
-    { "text": "Full moon nights would be about four times brighter." },
-    { "text": "But the real danger is the ocean. Tidal force grows with the cube of distance, so tides would be eight times stronger." },
-    { "text": "Some coastlines could see the sea rise and fall by tens of meters, twice a day." },
-    { "text": "A full month would last only about ten days." },
-    { "text": "And solar eclipses? The Moon would swallow the Sun completely, and stay there much longer." },
-    { "text": "Would you survive on that Earth? Follow for more what ifs.", "pause": 0.2 }
+    {
+      "text": "What if the Moon was suddenly twice as close to Earth?",
+      "pause": 0.4
+    },
+    {
+      "text": "Today, it orbits about 384,000 kilometers away. Let's cut that in half."
+    },
+    {
+      "text": "First, look up. The Moon would look twice as wide, and cover four times more sky."
+    },
+    {
+      "text": "Full moon nights would be about four times brighter."
+    },
+    {
+      "text": "But the real danger is the ocean. Tidal force grows with the cube of distance, so tides would be eight times stronger."
+    },
+    {
+      "text": "Some coastlines could see the sea rise and fall by tens of meters, twice a day."
+    },
+    {
+      "text": "A full month would last only about ten days."
+    },
+    {
+      "text": "And solar eclipses? The Moon would swallow the Sun completely, and stay there much longer."
+    },
+    {
+      "text": "Would you survive on that Earth? Follow for more what ifs.",
+      "pause": 0.2
+    }
   ]
 }

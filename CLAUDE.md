@@ -35,5 +35,11 @@ Owner talks Turkish (reply to him in Turkish); all video content is English.
 ## Rules
 - No copyrighted music/characters/logos. Music is synthesized in make.py.
 - No medical/financial advice, no fear-mongering or misleading claims; label illustrations "not to scale" when needed.
-- Titles: ≤ 60 chars, curiosity-driven, honest (no clickbait the video doesn't deliver). Max 1 emoji.
+- SEO metadata (every episode):
+  - Title ≤ 60 chars, main search phrase first ("What If the Moon Was 2x Closer to Earth?"), curiosity-driven, honest. Max 1 emoji, at the end.
+  - Description: line 1 repeats the search phrase as a question + what the video shows; then 4–6 "•" bullet facts with the
+    real numbers; then a comment question + "Subscribe to Scale Lab for daily 3D science: how big, how deep, what if.";
+    last line 4–5 hashtags, always ending with #shorts.
+  - Tags: 15–20, ≤ 450 chars total, from specific long-tail phrases to broad ones (topic phrases, "what if", "space facts",
+    "science shorts", "3d animation", "scale lab", "shorts").
 - Keep the visual brand: yellow "WHAT IF…"/"SCALE" pill tag on top, Anton captions with yellow active word.
