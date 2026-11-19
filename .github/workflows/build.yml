@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      HAS_YT: ${{ secrets.YT_REFRESH_TOKEN != '' }}
+      HAS_YT: ${{ secrets.YT_REFRESH_TOKEN != '' && vars.YT_AUTO_UPLOAD == 'true' }}
     steps:
       - uses: actions/checkout@v4
 
