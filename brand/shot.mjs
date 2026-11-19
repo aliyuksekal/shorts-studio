@@ -6,7 +6,8 @@ const srv = http.createServer((req, res) => { const p = path.join(ROOT, decodeUR
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const chrome = process.env.CHROME_PATH || ['/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
 const b = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-for (const [mode, w, h] of [['logo', 800, 800], ['banner', 2560, 1440]]) {
+const only = process.argv[2];
+for (const [mode, w, h] of [['logo', 800, 800], ['banner', 2560, 1440], ['cover001', 1080, 1920]].filter((x) => !only || x[0] === only)) {
   const p = await b.newPage(); await p.setViewport({ width: w, height: h });
   p.on('pageerror', (e) => console.error(e.message));
   await p.goto(`http://127.0.0.1:${srv.address().port}/brand/brand.html?mode=${mode}`);

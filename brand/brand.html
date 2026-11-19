@@ -18,7 +18,7 @@ import * as THREE from 'three';
 import * as kit from '/engine/kit.js';
 const q = new URLSearchParams(location.search);
 const mode = q.get('mode') || 'logo';
-const W = mode === 'logo' ? 800 : 2560, H = mode === 'logo' ? 800 : 1440;
+const W = mode === 'logo' ? 800 : mode === 'cover001' ? 1080 : 2560, H = mode === 'logo' ? 800 : mode === 'cover001' ? 1920 : 1440;
 const stage = document.getElementById('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
 const canvas = document.getElementById('c'); canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
 const r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -53,6 +53,18 @@ if (mode === 'logo') {
   moon.position.set(1.32, 0.62, 0.55); s.add(moon);
   const glow = kit.glowSprite('#ffd84a', 1.2); glow.position.copy(moon.position); glow.material.opacity = 0.35; s.add(glow);
   cam.position.set(0, 0.15, 7.0); cam.lookAt(0.05, 0.05, 0);
+} else if (mode === 'cover001') {
+  // Episode 001 cover: giant Moon looming over Earth's horizon
+  s.add(earth); earth.remove(ring); earth.scale.setScalar(6); earth.position.set(0, -7.2, -2); earth.m.rotation.y = 3.0; earth.rotation.z = 0.15;
+  moon.scale.setScalar(9); moon.position.set(0.2, 2.35, -4); s.add(moon);
+  const mg = kit.glowSprite('#cfe0ff', 9); mg.position.set(0.2, 2.35, -6); mg.material.opacity = 0.55; s.add(mg);
+  sun.position.set(-4, 2, 6); sun.intensity = 3.8;
+  cam.fov = 50; cam.aspect = W / H; cam.updateProjectionMatrix(); cam.position.set(0, 0.2, 8); cam.lookAt(0, 0.6, 0);
+  const name = document.getElementById('name');
+  name.innerHTML = '<div style="font-size:120px;color:#fff">WHAT IF THE MOON WAS</div><div style="font-size:250px;line-height:.95"><b>2× CLOSER?</b></div>';
+  Object.assign(name.style, { top: '120px', lineHeight: '1.05', letterSpacing: '2px', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', textShadow: '0 12px 40px rgba(0,0,0,.8)' });
+  const tag = document.getElementById('tag'); tag.innerHTML = '<span style="background:#ffd84a;color:#111;padding:16px 40px;border-radius:60px">TIDES ×8 · 10-DAY MONTHS</span>';
+  Object.assign(tag.style, { top: '1560px', fontSize: '50px' });
 } else {
   // banner: big planet left, small moon + ruler right, text in safe area (centre 1546x423)
   const big = planet(1, kit.rockyTexture(1024, 512, 13, [214, 140, 82]), 0xffa060); // gas-giant-ish orange
