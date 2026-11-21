@@ -2,3 +2,4 @@ node_modules/
 episodes/*/build/
 *.mp4
 notes.md
+__pycache__/
