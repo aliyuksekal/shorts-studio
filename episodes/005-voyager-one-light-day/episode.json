@@ -1,0 +1,41 @@
+{
+  "id": "005-voyager-one-light-day",
+  "format": "news",
+  "title": "Voyager 1 Is Now One Light-Day From Earth 🛰️",
+  "description": "How far is Voyager 1 now? On November 18, 2026 it became the first spacecraft ever to reach one light-day from Earth. This 3D animation races a beam of light from Earth to the Moon, the Sun, Neptune and finally Voyager — then shows how far the nearest star still is.\n\n• Voyager 1 reached one light-day from Earth on Nov 18, 2026 — about 25.9 billion km (NASA)\n• Light needs about 1.3 seconds to reach the Moon, about 8 minutes to reach the Sun and about 4 hours to reach Neptune\n• A command now takes 24 hours to reach Voyager, and its reply another 24 hours — two days per exchange\n• Launched in 1977, it moves at roughly 61,000 km/h (about 17 km/s)\n• Proxima Centauri is 4.24 light-years away — about 75,000 years at Voyager's speed (and Voyager isn't heading there)\n• NASA hasn't received data from Voyager 1 since Nov 14, but still tracks its carrier signal while engineers investigate\n\nWhat message would you send on a 24-hour delay? Tell me in the comments 👇\nSubscribe to Scale Lab for daily 3D science: how big, how deep, what if.\n\n#voyager1 #nasa #space #astronomy #shorts",
+  "tags": [
+    "voyager 1 one light day",
+    "voyager 1 light day",
+    "voyager 1 distance",
+    "how far is voyager 1",
+    "voyager 1 2026",
+    "voyager 1 news",
+    "voyager 1",
+    "light day",
+    "speed of light",
+    "nasa voyager",
+    "interstellar space",
+    "space news",
+    "space facts",
+    "astronomy",
+    "science shorts",
+    "3d animation",
+    "scale lab",
+    "shorts"
+  ],
+  "category_id": "28",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+6%",
+  "music": "wonder",
+  "segments": [
+    { "text": "A human-made object is now one full light-day from Earth.", "pause": 0.4 },
+    { "text": "On November 18th, Voyager 1 crossed 25.9 billion kilometers from home." },
+    { "text": "Light reaches the Moon in about one second, and the Sun in eight minutes." },
+    { "text": "To reach Neptune, light needs about four hours." },
+    { "text": "To reach Voyager, it needs a full 24 hours." },
+    { "text": "So every command takes a day to arrive, and the reply takes another day." },
+    { "text": "Launched in 1977, it still flies at about 61,000 kilometers per hour." },
+    { "text": "Even at that speed, reaching the nearest star would take about 75,000 years." },
+    { "text": "One light-day out, after 49 years in space. Follow for more scale.", "pause": 0.2 }
+  ]
+}
