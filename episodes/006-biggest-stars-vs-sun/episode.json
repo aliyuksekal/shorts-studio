@@ -1,0 +1,42 @@
+{
+  "id": "006-biggest-stars-vs-sun",
+  "format": "scale",
+  "title": "Biggest Stars vs the Sun: How Big Can a Star Get? ⭐",
+  "description": "How big can a star get? This 3D size comparison starts with our Sun and scales up star by star — Sirius, Arcturus, Rigel, Betelgeuse, UY Scuti and Stephenson 2-18 — until the Sun is just a speck.\n\n• The Sun is about 1.4 million km wide\n• Sirius is about 1.7× wider than the Sun, Arcturus about 25× and Rigel roughly 79×\n• Betelgeuse is about 764× wider than the Sun (Joyce et al. 2020) — in the Sun's place it would reach past Mars, about two-thirds of the way to Jupiter\n• UY Scuti was estimated at ~1,700× in 2013; newer Gaia distances shrink that to roughly 900×\n• Stephenson 2-18 is one of today's largest candidates at ~2,150× — but its distance (and size) is very uncertain\n\nWhich star surprised you most? Tell me in the comments 👇\nSubscribe to Scale Lab for daily 3D science: how big, how deep, what if.\n\n#space #stars #astronomy #sizecomparison #shorts",
+  "tags": [
+    "biggest stars vs the sun",
+    "star size comparison",
+    "how big can a star get",
+    "biggest star in the universe",
+    "largest known star",
+    "uy scuti size",
+    "betelgeuse size",
+    "stephenson 2-18",
+    "rigel vs sun",
+    "sun size comparison",
+    "universe size comparison",
+    "red supergiant",
+    "space facts",
+    "astronomy",
+    "science shorts",
+    "3d animation",
+    "scale lab",
+    "shorts"
+  ],
+  "category_id": "28",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+6%",
+  "music": "wonder",
+  "segments": [
+    { "text": "How big can a star actually get?", "pause": 0.4 },
+    { "text": "Start with our Sun, 1.4 million kilometers wide." },
+    { "text": "Sirius, the brightest star in our night sky, is about 1.7 times wider." },
+    { "text": "Arcturus, an orange giant, is about 25 times wider than the Sun." },
+    { "text": "Rigel, a blue supergiant in Orion, is roughly 79 times wider." },
+    { "text": "Betelgeuse is about 760 times wider. In the Sun's place, it would swallow Mars." },
+    { "text": "UY Scuti was long called the biggest star, at 1,700 times." },
+    { "text": "But newer distance measurements shrink it to about 900." },
+    { "text": "Top candidates today, like Stephenson two-eighteen, may exceed 2,000 times, though that's still uncertain." },
+    { "text": "Next to them, our Sun is just a speck. Follow for more scale.", "pause": 0.2 }
+  ]
+}
