@@ -44,3 +44,21 @@ Owner talks Turkish (reply to him in Turkish); all video content is English.
   - Tags: 15–20, ≤ 450 chars total, from specific long-tail phrases to broad ones (topic phrases, "what if", "space facts",
     "science shorts", "3d animation", "scale lab", "shorts").
 - Keep the visual brand: yellow "WHAT IF…"/"SCALE" pill tag on top, Anton captions with yellow active word.
+
+## GTA series (separate channel) — "GTA 5 vs GTA 6"
+Owner asked (2026-11-24) for **2 videos per day** comparing GTA 5 and GTA 6: vehicles, places, events/features.
+They go to a **separate, new YouTube channel** (not Scale Lab). The science series above continues unchanged.
+- Episode ids: `episodes/g<NNN>-<slug>` with `"series": "gta"` in episode.json. Log + backlog: `topics_gta.md`.
+- No game footage is available here, so visuals are code-made 3D infographics: real-world maps, generic vehicle
+  shapes, charts, counters, cards ("IN GAME → REAL LIFE", "GTA 5 vs GTA 6"). Never draw Rockstar logos, the GTA
+  wordmark, box art or characters; write "GTA 5"/"GTA 6" in our own fonts only. If the owner sends his own gameplay
+  clips, use them instead.
+- Brand: yellow "GTA 5 vs GTA 6" pill tag, GTA 5 = green (#3fe08a), GTA 6 = pink (#ff4fb8), Anton captions.
+- Facts: verify with web search; say "Rockstar says"/"reportedly" for anything not officially confirmed.
+  Bottom note on screen + description line: "Unofficial fan comparison — not affiliated with Rockstar Games."
+- Script: 7–10 segments, 90–120 words, ≤ 55 s; hook ≤ 10 words; last segment = question + "Follow for part two"/CTA.
+- SEO: title ≤ 60 chars starting with "GTA 5 vs GTA 6 …" (or "GTA 6 vs GTA 5 …"), max 1 emoji; description line 1 =
+  search phrase + what the video shows, 4–6 "•" facts, comment question, the unofficial line, hashtags ending #shorts.
+  Tags 14–20, ≤ 450 chars, category_id "20" (Gaming). No "Scale Lab" subscribe line.
+- The workflow builds the episode changed by the push and never auto-uploads `g*` episodes to the Scale Lab channel.
+- Suggested upload slots (owner uploads manually): **17:00 and 21:00 Istanbul**.
