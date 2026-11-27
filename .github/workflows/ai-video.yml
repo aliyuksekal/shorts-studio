@@ -13,6 +13,17 @@ on:
       redo:
         description: "Shots to regenerate, space separated (e.g. s01_1 s04_0). Empty = only missing ones."
         required: false
+      backend:
+        description: "auto = Modal (free credits) first, fal.ai fills what is missing · modal · fal"
+        required: false
+        default: auto
+      fresh:
+        description: "Ignore clips from the previous release and generate everything again"
+        type: boolean
+        default: false
+      tag_suffix:
+        description: "Suffix for the release name (e.g. -modal) to keep the old release"
+        required: false
 
 permissions:
   contents: write
@@ -37,7 +48,7 @@ jobs:
             EP=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'episodes/a*/spec.json' | cut -d/ -f1-2 | sort -u | tail -1)
           fi
           EP="${EP%/}"; test -f "$EP/spec.json"
-          echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "id=$(basename "$EP")" >> "$GITHUB_OUTPUT"
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "id=$(basename "$EP")${{ github.event.inputs.tag_suffix }}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -48,15 +59,32 @@ jobs:
           pip install -q requests numpy pillow imageio av
 
       - name: Reuse clips from the previous build (pay only for new ones)
+        if: github.event.inputs.fresh != 'true'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           EP="${{ steps.pick.outputs.ep }}"; mkdir -p "$EP/build/clips"
           gh release download "${{ steps.pick.outputs.id }}" -p clips.zip -D /tmp 2>/dev/null && unzip -o -q /tmp/clips.zip -d "$EP/build/clips" || echo "no previous clips"
           ls "$EP/build/clips"
 
-      - name: Generate clips (fal.ai)
+      - name: Generate clips (Modal, free monthly credits)
+        if: github.event.inputs.backend != 'fal'
+        continue-on-error: true
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          mkdir -p "${{ steps.pick.outputs.ep }}/build/clips"
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then echo "::warning::MODAL_TOKEN_ID / MODAL_TOKEN_SECRET missing"; exit 0; fi
+          pip install -q modal
+          F=""; [ "${{ github.event.inputs.fresh }}" = "true" ] && F="--force"
+          modal run ai/modal_wan.py --ep "${{ steps.pick.outputs.ep }}" --ids "${{ github.event.inputs.redo }}" $F
+
+      - name: Generate missing clips (fal.ai, pay per clip)
+        if: github.event.inputs.backend != 'modal'
         env: { FAL_KEY: "${{ secrets.FAL_KEY }}" }
-        run: python3 ai/fal_clips.py "${{ steps.pick.outputs.ep }}" ${{ github.event.inputs.redo }}
+        run: |
+          R="${{ github.event.inputs.redo }}"; [ "${{ github.event.inputs.backend }}" = "fal" ] || R=""
+          python3 ai/fal_clips.py "${{ steps.pick.outputs.ep }}" $R
 
       - name: Compose video
         run: python3 ai/compose.py "${{ steps.pick.outputs.ep }}"
@@ -66,12 +94,14 @@ jobs:
         run: |
           EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"
           python3 - "$EP" > notes.md <<'PY'
-          import json,sys
+          import json,sys,os
           e=json.load(open(sys.argv[1]+'/meta.json'))
-          r=json.load(open(sys.argv[1]+'/build/clips/report.json'))
+          rp=sys.argv[1]+'/build/clips/report.json'
+          r=json.load(open(rp)) if os.path.exists(rp) else {}
           bad=[k for k,v in r.items() if v.startswith('HATA')]
           print("## Title\n```\n"+e['title']+"\n```\n## Description\n```\n"+e.get('description','')+"\n```\n## Tags\n```\n"+", ".join(e.get('tags',[]))+"\n```")
           print("\nCover: second %s" % e.get('cover_second',1.5))
+          print("\nClips: %d Modal (free), %d fal.ai (paid)" % (sum('modal' in v for v in r.values()), sum(v.startswith('ok') and 'modal' not in v for v in r.values())))
           if bad: print("\n⚠️ Failed shots: "+", ".join(bad)+"\n```\n"+"\n".join(r[k][:300] for k in bad)+"\n```")
           PY
           cp "$EP/build/final.mp4" "$ID.mp4"; cp "$EP/build/cover.jpg" cover.jpg

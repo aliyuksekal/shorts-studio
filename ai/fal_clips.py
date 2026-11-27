@@ -54,20 +54,21 @@ def gen(spec, shot, dest):
 
 
 def main():
-    if not KEY:
-        sys.exit("FAL_KEY secret is missing")
     ep = sys.argv[1].rstrip("/"); only = set(sys.argv[2:])
     spec, sh = shots(ep)
     d = ep + "/build/clips"; os.makedirs(d, exist_ok=True)
     todo = [s for s in sh if (s["id"] in only) or (not only and not os.path.exists(d + "/%s.mp4" % s["id"]))]
     print("clips to generate:", len(todo))
-    rep = {}
+    if todo and not KEY:
+        sys.exit("FAL_KEY secret is missing")
+    rp = d + "/report.json"
+    rep = json.load(open(rp)) if os.path.exists(rp) else {}
     with cf.ThreadPoolExecutor(6) as ex:
         futs = {ex.submit(gen, spec, s, d + "/%s.mp4" % s["id"]): s["id"] for s in todo}
         for f in cf.as_completed(futs):
             rep[futs[f]] = f.result(); print(futs[f], rep[futs[f]], flush=True)
-    json.dump(rep, open(d + "/report.json", "w"), indent=1)
-    bad = [k for k, v in rep.items() if v.startswith("HATA")]
+    json.dump(rep, open(rp, "w"), indent=1)
+    bad = [s["id"] for s in todo if rep.get(s["id"], "").startswith("HATA")]
     if len(bad) == len(todo) and todo:
         sys.exit("all clips failed: " + rep[bad[0]])
 
