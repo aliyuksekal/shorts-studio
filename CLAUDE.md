@@ -62,3 +62,12 @@ They go to a **separate, new YouTube channel** (not Scale Lab). The science seri
   Tags 14–20, ≤ 450 chars, category_id "20" (Gaming). No "Scale Lab" subscribe line.
 - The workflow builds the episode changed by the push and never auto-uploads `g*` episodes to the Scale Lab channel.
 - Suggested upload slots (owner uploads manually): **17:00 and 21:00 Istanbul**.
+
+## AI-clip episodes (Wan 2.2 on fal.ai) — `episodes/a<NNN>-<slug>`
+Owner approved (2026-11-28) paid fal.ai clips for full-3D "what if" stories with a character (first: a001 Last Person on Earth).
+- Files: `spec.json` (segments with narration text + 1–2 shot prompts each, `hero`, `style`, `model`, `resolution`),
+  `meta.json` (title/description/tags, same SEO rules), `timing.json` + `words.json` (narration timing), `audio.flac` (final mix).
+- Narration: Kokoro `bm_george` (made offline, see lost-signal `ai/last_person/tts.py` + `mix.py`), word timings via Whisper.
+- `.github/workflows/ai-video.yml` (push of `episodes/a*/spec.json`, or dispatch with `redo` shot ids): `ai/fal_clips.py` →
+  `ai/compose.py` → Release `<id>` with MP4, cover.jpg and clips.zip (re-runs reuse clips.zip; only missing/redo shots are paid).
+- Cost ≈ $0.10 per 720p clip (Turbo). Keep prompts free of brands/logos; same `hero` text in every shot for consistency.

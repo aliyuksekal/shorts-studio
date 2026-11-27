@@ -1,0 +1,88 @@
+name: AI video (Wan 2.2 on fal.ai)
+
+# Episodes in episodes/a*/ use AI-generated clips instead of a Three.js scene.
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/a*/spec.json"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder (e.g. episodes/a001-last-person)"
+        required: true
+      redo:
+        description: "Shots to regenerate, space separated (e.g. s01_1 s04_0). Empty = only missing ones."
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-video
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - name: Pick episode
+        id: pick
+        run: |
+          EP="${{ github.event.inputs.episode }}"
+          if [ -z "$EP" ]; then
+            EP=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'episodes/a*/spec.json' | cut -d/ -f1-2 | sort -u | tail -1)
+          fi
+          EP="${EP%/}"; test -f "$EP/spec.json"
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "id=$(basename "$EP")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: Install
+        run: |
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && break; sleep 20; done
+          pip install -q requests numpy pillow imageio av
+
+      - name: Reuse clips from the previous build (pay only for new ones)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ steps.pick.outputs.ep }}"; mkdir -p "$EP/build/clips"
+          gh release download "${{ steps.pick.outputs.id }}" -p clips.zip -D /tmp 2>/dev/null && unzip -o -q /tmp/clips.zip -d "$EP/build/clips" || echo "no previous clips"
+          ls "$EP/build/clips"
+
+      - name: Generate clips (fal.ai)
+        env: { FAL_KEY: "${{ secrets.FAL_KEY }}" }
+        run: python3 ai/fal_clips.py "${{ steps.pick.outputs.ep }}" ${{ github.event.inputs.redo }}
+
+      - name: Compose video
+        run: python3 ai/compose.py "${{ steps.pick.outputs.ep }}"
+
+      - name: Release (download link for phone)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"
+          python3 - "$EP" > notes.md <<'PY'
+          import json,sys
+          e=json.load(open(sys.argv[1]+'/meta.json'))
+          r=json.load(open(sys.argv[1]+'/build/clips/report.json'))
+          bad=[k for k,v in r.items() if v.startswith('HATA')]
+          print("## Title\n```\n"+e['title']+"\n```\n## Description\n```\n"+e.get('description','')+"\n```\n## Tags\n```\n"+", ".join(e.get('tags',[]))+"\n```")
+          print("\nCover: second %s" % e.get('cover_second',1.5))
+          if bad: print("\n⚠️ Failed shots: "+", ".join(bad)+"\n```\n"+"\n".join(r[k][:300] for k in bad)+"\n```")
+          PY
+          cp "$EP/build/final.mp4" "$ID.mp4"; cp "$EP/build/cover.jpg" cover.jpg
+          (cd "$EP/build/clips" && zip -q /tmp/clips.zip *.mp4)
+          gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$ID" "$ID.mp4" cover.jpg /tmp/clips.zip --title "$ID" --notes-file notes.md
+          echo '{"release":"'"$ID"'"}' > "$EP/released.json"
+
+      - name: Save status
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add "${{ steps.pick.outputs.ep }}/released.json"
+          git commit -m "AI episode ${{ steps.pick.outputs.id }} built [skip ci]" || exit 0
+          git pull --rebase -q && git push
