@@ -90,6 +90,9 @@ def main():
     spec, sh = shots(ep)
     d = ep + "/build/clips"; os.makedirs(d, exist_ok=True)
     todo = [s for s in sh if (s["id"] in only) or (not only and not os.path.exists(d + "/%s.mp4" % s["id"]))]
+    for s in todo:   # explicitly redone shots get a fresh keyframe too
+        if s["id"] in only and os.path.exists(d + "/%s.jpg" % s["id"]):
+            os.remove(d + "/%s.jpg" % s["id"])
     print("clips to generate:", len(todo))
     if todo and not KEY:
         sys.exit("FAL_KEY secret is missing")
