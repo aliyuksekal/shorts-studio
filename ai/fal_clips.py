@@ -4,7 +4,7 @@ usage: python3 ai/fal_clips.py episodes/a001-last-person [shot_id ...]
 Writes <ep>/build/clips/<shot>.mp4 and <ep>/build/clips/report.json. Existing clips are kept (only missing
 or explicitly named shots are generated), so a re-run only pays for what is new.
 """
-import os, sys, json, time, concurrent.futures as cf
+import os, sys, json, time, base64, concurrent.futures as cf
 import requests
 
 KEY = os.environ.get("FAL_KEY", "").strip()
@@ -16,33 +16,65 @@ def shots(ep):
     out = []
     for si, s in enumerate(spec["segments"]):
         for k, p in enumerate(s["shots"]):
+            hero = spec["hero"] if not spec.get("ref") else "the man"
             out.append({"id": "s%02d_%d" % (si, k), "seg": si,
-                        "prompt": p.replace("{hero}", spec["hero"]) + ". " + spec["style"]})
+                        "prompt": p.replace("{hero}", spec["hero"]) + ("" if spec.get("ref") else ". " + spec["style"]),
+                        "motion": p.replace("{hero}", hero) + ". Cinematic, realistic motion, keep his face consistent."})
     return spec, out
 
 
-def gen(spec, shot, dest):
+def data_uri(path):
+    mime = "image/png" if path.endswith(".png") else "image/jpeg"
+    return "data:%s;base64,%s" % (mime, base64.b64encode(open(path, "rb").read()).decode())
+
+
+def run(model, body, timeout=900):
+    """Submit to the fal queue, wait, return the JSON result."""
     h = {"Authorization": "Key " + KEY, "Content-Type": "application/json"}
+    r = requests.post(QUEUE + model, headers=h, json=body, timeout=120)
+    if r.status_code >= 400:
+        raise RuntimeError("submit %s: %s" % (r.status_code, r.text[:300]))
+    j = r.json(); t0 = time.time()
+    while time.time() - t0 < timeout:
+        st = requests.get(j["status_url"], headers=h, timeout=30).json().get("status")
+        if st == "COMPLETED":
+            break
+        if st in ("FAILED", "ERROR", "CANCELLED"):
+            raise RuntimeError("fal status " + str(st))
+        time.sleep(4)
+    res = requests.get(j["response_url"], headers=h, timeout=60)
+    if res.status_code >= 400:
+        raise RuntimeError("result %s: %s" % (res.status_code, res.text[:300]))
+    return res.json()
+
+
+def keyframe(spec, shot, ep, dest):
+    """Image-to-video episodes: first make a still of the owner's face in the scene."""
+    if os.path.exists(dest):
+        return data_uri(dest)
+    body = {"prompt": "Create a new photorealistic image of this exact same man (same face, same identity). Scene: "
+                      + shot["prompt"] + ". " + spec["style"],
+            "image_urls": [data_uri(ep + "/" + spec["ref"])], "aspect_ratio": "9:16", "num_images": 1,
+            "output_format": "jpeg", "seed": 77 + sum(map(ord, shot["id"]))}
+    out = run(spec.get("image_model", "fal-ai/nano-banana/edit"), body, 300)
+    url = out["images"][0]["url"]
+    img = requests.get(url, timeout=120); img.raise_for_status()
+    open(dest, "wb").write(img.content)
+    return url
+
+
+def gen(spec, shot, dest, ep):
     body = {"prompt": shot["prompt"], "resolution": spec.get("resolution", "720p"), "aspect_ratio": "9:16",
             "seed": 4242 + sum(map(ord, shot["id"])), "enable_prompt_expansion": False,
             "video_quality": "high"}
     for attempt in range(3):
         try:
-            r = requests.post(QUEUE + spec["model"], headers=h, json=body, timeout=60)
-            r.raise_for_status(); j = r.json()
-            status_url, resp_url = j["status_url"], j["response_url"]
             t0 = time.time()
-            while time.time() - t0 < 900:
-                st = requests.get(status_url, headers=h, timeout=30).json().get("status")
-                if st == "COMPLETED":
-                    break
-                if st in ("FAILED", "ERROR", "CANCELLED"):
-                    raise RuntimeError("fal status " + str(st))
-                time.sleep(4)
-            res = requests.get(resp_url, headers=h, timeout=60)
-            res.raise_for_status()
-            url = res.json()["video"]["url"]
-            v = requests.get(url, timeout=300); v.raise_for_status()
+            if spec.get("ref"):
+                body["image_url"] = keyframe(spec, shot, ep, dest[:-4] + ".jpg")
+                body["prompt"] = shot["motion"]
+            out = run(spec["model"], body)
+            v = requests.get(out["video"]["url"], timeout=300); v.raise_for_status()
             open(dest, "wb").write(v.content)
             return "ok %.0fs" % (time.time() - t0)
         except Exception as ex:
@@ -64,7 +96,7 @@ def main():
     rp = d + "/report.json"
     rep = json.load(open(rp)) if os.path.exists(rp) else {}
     with cf.ThreadPoolExecutor(6) as ex:
-        futs = {ex.submit(gen, spec, s, d + "/%s.mp4" % s["id"]): s["id"] for s in todo}
+        futs = {ex.submit(gen, spec, s, d + "/%s.mp4" % s["id"], ep): s["id"] for s in todo}
         for f in cf.as_completed(futs):
             rep[futs[f]] = f.result(); print(futs[f], rep[futs[f]], flush=True)
     json.dump(rep, open(rp, "w"), indent=1)

@@ -91,6 +91,8 @@ def shots(ep):
 def main(ep: str, ids: str = "", force: bool = False):
     ep = ep.rstrip("/")
     d = ep + "/build/clips"; os.makedirs(d, exist_ok=True)
+    if json.load(open(ep + "/spec.json")).get("ref"):
+        print("image-to-video episode (owner's face) -> handled by fal.ai, skipping Modal"); return
     want = set(ids.split())
     todo = [(sid, pr) for sid, pr in shots(ep)
             if (sid in want) or (not want and (force or not os.path.exists(d + "/%s.mp4" % sid)))]

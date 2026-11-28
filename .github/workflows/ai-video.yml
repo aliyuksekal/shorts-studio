@@ -111,7 +111,7 @@ jobs:
           if bad: print("\n⚠️ Failed shots: "+", ".join(bad)+"\n```\n"+"\n".join(r[k][:300] for k in bad)+"\n```")
           PY
           cp "$EP/build/final.mp4" "$ID.mp4"; cp "$EP/build/cover.jpg" cover.jpg
-          (cd "$EP/build/clips" && zip -q /tmp/clips.zip *.mp4)
+          (cd "$EP/build/clips" && zip -q /tmp/clips.zip *.mp4 *.jpg 2>/dev/null || zip -q /tmp/clips.zip *.mp4)
           gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
           gh release create "$ID" "$ID.mp4" cover.jpg /tmp/clips.zip --title "$ID" --notes-file notes.md
           echo '{"release":"'"$ID"'"}' > "$EP/released.json"

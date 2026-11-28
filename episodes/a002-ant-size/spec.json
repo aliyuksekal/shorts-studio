@@ -1,0 +1,79 @@
+{
+ "title": "What If You Shrank to the Size of an Ant?",
+ "tag": "WHAT IF…",
+ "label": "A THOUGHT EXPERIMENT",
+ "voice": "bm_george",
+ "ref": "ref_face.jpg",
+ "hero": "the man from the reference photo (keep exactly his face, short dark receding hair, dark beard with grey strands, brown eyes), wearing his black fleece jacket over a light blue t-shirt and dark jeans",
+ "style": "photorealistic cinematic film still, macro photography look, shallow depth of field, natural light, highly detailed, vertical 9:16 composition, no text, no logos",
+ "model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo",
+ "image_model": "fal-ai/nano-banana/edit",
+ "resolution": "720p",
+ "segments": [
+  {
+   "text": "What if you suddenly shrank to the size of an ant?",
+   "shots": [
+    "{hero}, now tiny like an ant, stands on a kitchen floor next to a giant coffee cup and a giant shoe, looking up in shock; camera slowly pushes in",
+    "extreme close-up of {hero}'s face, eyes wide in disbelief, giant blurry kitchen behind him; subtle handheld camera"
+   ]
+  },
+  {
+   "text": "Grass becomes a forest. Every blade towers over you like a tree.",
+   "shots": [
+    "{hero}, ant-sized, walks between enormous green grass blades in a backyard lawn that look like a giant forest, morning sunlight; camera tracks behind him",
+    "low angle: {hero}, tiny, gazes up at a dewdrop hanging from a towering grass blade glowing in the sun; slow camera tilt up"
+   ]
+  },
+  {
+   "text": "You slip off the table, and somehow, you land just fine.",
+   "shots": [
+    "{hero}, ant-sized, falls off the edge of a wooden kitchen table with arms spread like a skydiver, the floor far below; camera follows his fall",
+    "{hero}, tiny, lands softly on a kitchen floor tile and stands up unharmed, surprised, dusting off his jacket; camera at floor level"
+   ]
+  },
+  {
+   "text": "At this size, air slows your fall so much that it barely hurts.",
+   "shots": [
+    "{hero}, ant-sized, floating down slowly through the air in a sunbeam with dust particles around him, calm and amazed; slow motion camera"
+   ]
+  },
+  {
+   "text": "And since weight shrinks faster than muscle, you feel incredibly strong.",
+   "shots": [
+    "{hero}, ant-sized, lifts a sugar cube above his head with ease on a kitchen counter, grinning proudly; camera slowly orbits"
+   ]
+  },
+  {
+   "text": "Then it starts to rain. A single raindrop is almost as big as you.",
+   "shots": [
+    "{hero}, ant-sized, looks up as huge raindrops, each almost as big as him, fall and splash around him on wet ground between grass blades; dramatic slow motion",
+    "{hero}, tiny, runs for cover under a giant leaf while big raindrops explode on the ground around him; camera tracks alongside"
+   ]
+  },
+  {
+   "text": "Water clings like glue. Get caught in a drop, and you might not escape.",
+   "shots": [
+    "{hero}, ant-sized, pushes his arm against the shiny surface of a giant water droplet that bends like elastic and sticks to his arm; extreme macro close-up"
+   ]
+  },
+  {
+   "text": "And tiny bodies lose heat fast, so you would need to eat almost nonstop.",
+   "shots": [
+    "{hero}, ant-sized, sits on a giant bread crumb, shivering and eating it, wrapped in his jacket on a cold kitchen counter at dusk; slow push in"
+   ]
+  },
+  {
+   "text": "So you climb onto a leaf, look up at the giant world, and wait for the sun.",
+   "shots": [
+    "{hero}, ant-sized, climbs onto a big green leaf in a garden after the rain, water droplets around him; camera slowly rises",
+    "{hero}, tiny, sits on the edge of a leaf looking up at a giant sunflower and the sun breaking through the clouds, peaceful; slow pull back"
+   ]
+  },
+  {
+   "text": "Would you try it for a day? Tell me below, and follow for more what ifs.",
+   "shots": [
+    "{hero}, ant-sized, stands on a leaf and smiles toward the camera with a giant garden behind him in golden light; slow push in"
+   ]
+  }
+ ]
+}
