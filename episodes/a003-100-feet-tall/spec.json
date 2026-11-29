@@ -1,0 +1,72 @@
+{
+ "title": "What If You Were 100 Feet Tall?",
+ "tag": "WHAT IF…",
+ "label": "A THOUGHT EXPERIMENT",
+ "voice": "bm_george",
+ "ref": "ref_face.jpg",
+ "hero": "the man from the reference photo (keep exactly his face, short dark receding hair, dark beard with grey strands, brown eyes), wearing his black fleece jacket over a light blue t-shirt and dark jeans",
+ "style": "photorealistic cinematic film still, epic wide angle, natural daylight, highly detailed, vertical 9:16 composition, no text, no logos",
+ "model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo",
+ "image_model": "fal-ai/nano-banana/edit",
+ "resolution": "720p",
+ "segments": [
+  {
+   "text": "What if you woke up one hundred feet tall?",
+   "shots": [
+    "{hero}, now a 30-meter giant, wakes up and sits up in the middle of a city park, his head above the treetops, tiny people and cars around him; camera slowly pushes in",
+    "close-up of {hero}'s giant face looking down in shock, clouds and rooftops behind him; subtle camera drift"
+   ]
+  },
+  {
+   "text": "You would stand eighteen times taller, eye to eye with a ten story building.",
+   "shots": [
+    "{hero}, a 30-meter giant, stands in a city street eye to eye with the top floor of a ten-story building, people waving from its windows; camera slowly rises",
+    "low angle from street level: {hero} as a towering giant, tiny cars and buses around his shoes; slow tilt up"
+   ]
+  },
+  {
+   "text": "But your weight doesn't grow eighteen times. It grows almost six thousand times.",
+   "shots": [
+    "{hero}, a 30-meter giant, looks down worried as the asphalt cracks under his giant shoes in a city street; camera slowly orbits"
+   ]
+  },
+  {
+   "text": "That is over four hundred tons, resting on bones only about three hundred times stronger.",
+   "shots": [
+    "{hero}, a 30-meter giant, kneels slowly in a city square holding his knee with a pained face, the ground denting under him; slow push in"
+   ]
+  },
+  {
+   "text": "Your heart would have to push blood all the way up a body as tall as a building.",
+   "shots": [
+    "{hero}, a 30-meter giant, leans one hand on a skyscraper, breathing heavily with his other hand on his chest, sweaty and dizzy; camera slowly pulls back"
+   ]
+  },
+  {
+   "text": "And with less skin for your size, you would overheat like an engine.",
+   "shots": [
+    "{hero}, a 30-meter giant, sits in a city river cooling off, splashing water on his face under a hot sun, small boats around him; camera tracks sideways",
+    "close-up of {hero}'s giant sweaty face squinting at the bright sun, heat haze in the air; slow push in"
+   ]
+  },
+  {
+   "text": "Even walking changes. Your legs swing so slowly, you would move like you are in slow motion.",
+   "shots": [
+    "{hero}, a 30-meter giant, walks very slowly down a wide avenue, each step taking a long time, tiny cars stopping around his feet; wide shot, slow motion"
+   ]
+  },
+  {
+   "text": "Being a giant sounds powerful, but physics says bigger is not always better.",
+   "shots": [
+    "{hero}, a 30-meter giant, sits on a hill at the edge of the city at sunset, looking down at the tiny city thoughtfully; slow pull back",
+    "{hero}, a 30-meter giant, gently holds a tiny normal-sized man in his open palm, both smiling, golden sunset light; slow push in"
+   ]
+  },
+  {
+   "text": "Would you rather be a giant or ant sized? Tell me below, and follow for more what ifs.",
+   "shots": [
+    "{hero}, a 30-meter giant, standing among skyscrapers at golden hour, smiles and waves toward the camera; slow camera rise"
+   ]
+  }
+ ]
+}

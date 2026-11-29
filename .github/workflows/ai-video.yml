@@ -66,6 +66,11 @@ jobs:
           gh release download "${{ steps.pick.outputs.id }}" -p clips.zip -D /tmp 2>/dev/null && unzip -o -q /tmp/clips.zip -d "$EP/build/clips" || echo "no previous clips"
           ls "$EP/build/clips"
 
+      - name: Keyframes with the owner's face (fal.ai, image-to-video episodes only)
+        if: github.event.inputs.backend != 'fal'
+        env: { FAL_KEY: "${{ secrets.FAL_KEY }}" }
+        run: python3 ai/fal_clips.py "${{ steps.pick.outputs.ep }}" --keyframes-only ${{ github.event.inputs.redo }}
+
       - name: Generate clips (Modal, free monthly credits)
         if: github.event.inputs.backend != 'fal'
         continue-on-error: true

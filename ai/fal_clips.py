@@ -86,13 +86,35 @@ def gen(spec, shot, dest, ep):
 
 
 def main():
-    ep = sys.argv[1].rstrip("/"); only = set(sys.argv[2:])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    kf_only = "--keyframes-only" in sys.argv
+    ep = args[0].rstrip("/"); only = set(args[1:])
     spec, sh = shots(ep)
     d = ep + "/build/clips"; os.makedirs(d, exist_ok=True)
     todo = [s for s in sh if (s["id"] in only) or (not only and not os.path.exists(d + "/%s.mp4" % s["id"]))]
     for s in todo:   # explicitly redone shots get a fresh keyframe too
         if s["id"] in only and os.path.exists(d + "/%s.jpg" % s["id"]):
             os.remove(d + "/%s.jpg" % s["id"])
+    if kf_only:
+        if not spec.get("ref"):
+            print("not an image-to-video episode"); return
+        need = [s for s in sh if (s["id"] in only) or not os.path.exists(d + "/%s.jpg" % s["id"])]
+        if only:
+            need = [s for s in need if s["id"] in only]
+        print("keyframes to make:", len(need))
+        if need and not KEY:
+            sys.exit("FAL_KEY secret is missing")
+        def one(s):
+            for attempt in range(3):
+                try:
+                    keyframe(spec, s, ep, d + "/%s.jpg" % s["id"]); return "ok"
+                except Exception as ex:
+                    err = str(ex)[:200]; time.sleep(5)
+            return "HATA " + err
+        with cf.ThreadPoolExecutor(6) as ex:
+            for s, r in zip(need, ex.map(one, need)):
+                print(s["id"], "keyframe", r, flush=True)
+        return
     print("clips to generate:", len(todo))
     if todo and not KEY:
         sys.exit("FAL_KEY secret is missing")
