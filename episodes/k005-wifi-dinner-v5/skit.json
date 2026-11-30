@@ -19,33 +19,17 @@
   "cover_shot": 4,
   "shots": [
     {
-      "id": "c01",
-      "who": [
-        "sora",
-        "jun",
-        "hana",
-        "halmeoni"
-      ],
-      "set": "dining",
-      "dur": 2.8,
-      "scene": "WIDE SHOT. the mom SORA stands at the head of the table proudly placing the steaming pot, big smile. Seated: the dad JUN on the left, the daughter HANA in the middle, the grandma HALMEONI on the right, all three staring down at their smartphones, ignoring her.",
-      "motion": "mom puts the steaming pot down and opens her arms proudly, nobody looks up, slow push in",
-      "sfx": "cheerful woman humming happily with closed mouth, pot placed on the table, phones tapping",
-      "caption": "",
-      "ss": 0.0
-    },
-    {
-      "id": "c02",
+      "id": "d01",
       "who": [
         "sora"
       ],
       "set": "dining",
-      "dur": 2.2,
-      "scene": "EXTREME CLOSE-UP of the mom SORA's face: her proud smile frozen, one eye twitching, an angry cartoon vein on her forehead.",
-      "motion": "her smile freezes and her eye twitches angrily, tiny push in",
-      "sfx": "annoyed woman going hmph through her nose, tense comedic pluck",
+      "dur": 2.6,
       "caption": "",
-      "ss": 0.0
+      "ss": 0.0,
+      "scene": "MEDIUM SHOT of the mom SORA alone (hair bun, pink apron) walking toward the dining table carrying a big steaming pot of kimchi stew with both hands, proud happy smile. The table is in front of her. Only one person in the image.",
+      "motion": "she carries the steaming pot proudly to the table and sets it down with a happy smile",
+      "sfx": "cheerful woman humming happily with closed mouth, pot placed on a wooden table, sizzling stew"
     },
     {
       "id": "c03",
@@ -59,6 +43,19 @@
       "scene": "CLOSE-UP from across the table: the dad JUN, the daughter HANA and the grandma HALMEONI sitting side by side, faces lit blue by their phone screens, blank zombie stares.",
       "motion": "the three keep staring at their phones like zombies, thumbs scrolling, blue light flickering on their faces",
       "sfx": "phone notification pings, fast thumb tapping, a teenage girl giggling at her phone",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c02",
+      "who": [
+        "sora"
+      ],
+      "set": "dining",
+      "dur": 2.2,
+      "scene": "EXTREME CLOSE-UP of the mom SORA's face: her proud smile frozen, one eye twitching, an angry cartoon vein on her forehead.",
+      "motion": "her smile freezes and her eye twitches angrily, tiny push in",
+      "sfx": "annoyed woman going hmph through her nose, tense comedic pluck",
       "caption": "",
       "ss": 0.0
     },
@@ -102,34 +99,46 @@
       "ss": 0.0
     },
     {
-      "id": "c07",
+      "id": "d07",
       "who": [
         "halmeoni"
       ],
       "set": "dining",
       "dur": 2.0,
-      "scene": "CLOSE-UP of the grandma HALMEONI, furious, shaking her sparkly phone high above her head, face red with rage.",
+      "scene": "CLOSE-UP of the grandma HALMEONI alone (curly grey perm, floral vest, NO glasses), furious, shaking her sparkly phone high above her head, face red with rage. Only one person in the image.",
       "motion": "she furiously shakes her phone in the air and smacks it with her palm",
       "sfx": "an old woman grunting and grumbling angrily, phone being smacked",
       "caption": "",
       "ss": 0.0
     },
     {
-      "id": "c08",
+      "id": "d08",
       "who": [
-        "sora",
         "jun",
         "hana",
         "halmeoni"
       ],
       "set": "dining",
-      "dur": 4.0,
-      "scene": "WIDE SHOT. Foreground: the mom SORA sits alone at the table calmly eating kimchi stew with chopsticks, eyes closed, blissful smile. Background by the window: the dad JUN, the daughter HANA and the grandma HALMEONI standing, holding their phones high toward the ceiling looking for signal with desperate faces.",
-      "motion": "mom calmly eats a big bite and smiles blissfully while the other three wave their phones desperately in the background",
-      "sfx": "family groaning in despair in the background, woman laughing happily in the foreground, chopsticks and slurping",
+      "dur": 2.6,
       "caption": "",
-      "ss": 0.0
+      "ss": 0.0,
+      "scene": "MEDIUM WIDE SHOT next to the big window: the dad JUN (glasses, beige cardigan), the daughter HANA (ponytail, lavender hoodie) and the grandma HALMEONI (curly grey perm, floral vest) stand side by side holding their phones high toward the ceiling searching for signal, desperate faces. Exactly three people, the mom is not in this shot.",
+      "motion": "the three wave their phones high in the air desperately, jumping and searching for signal",
+      "sfx": "family groaning and whining in despair, phones being waved, comedic"
+    },
+    {
+      "id": "d09",
+      "who": [
+        "sora"
+      ],
+      "set": "dining",
+      "dur": 3.4,
+      "caption": "",
+      "ss": 0.0,
+      "scene": "MEDIUM SHOT of the mom SORA alone (hair bun, pink apron, gold hoops) sitting at the dining table calmly eating kimchi stew with chopsticks, eyes closed, blissful satisfied smile. Only one person in the image.",
+      "motion": "she eats a big bite with chopsticks, closes her eyes in bliss and laughs happily",
+      "sfx": "woman laughing happily and satisfied, chopsticks clicking, slurping stew, faint family whining far away"
     }
   ],
-  "version": 2
+  "version": 3
 }
