@@ -1,0 +1,159 @@
+"""AI family skit pipeline (separate channel, no dialogue): cast sheet -> keyframes -> clips -> SFX -> final.
+
+usage: python3 ai/skit.py episodes/k001-3am-feeding [shot_id ...]
+Files in <ep>/build/: cast.jpg, <shot>.jpg (keyframe), <shot>.mp4 (clip with sound), final.mp4, cover.jpg, report.json
+Existing files are reused, so a re-run only pays for missing or explicitly named shots.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+import requests
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fal_clips import KEY, data_uri, run  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = HERE + "/Anton-Regular.ttf"
+W, H, FPS = 1080, 1920, 30
+
+
+def dl(url, dest):
+    r = requests.get(url, timeout=300)
+    r.raise_for_status()
+    open(dest, "wb").write(r.content)
+
+
+def cast_sheet(spec, b):
+    dest = b + "/cast.jpg"
+    if os.path.exists(dest):
+        return dest
+    body = {"prompt": spec["cast_prompt"] + " " + spec["style"], "num_images": 1,
+            "aspect_ratio": "16:9", "output_format": "jpeg"}
+    out = run(spec.get("image_t2i", "fal-ai/nano-banana"), body, 300)
+    dl(out["images"][0]["url"], dest)
+    return dest
+
+
+def keyframe(spec, shot, b, cast):
+    dest = b + "/%s.jpg" % shot["id"]
+    if os.path.exists(dest):
+        return dest
+    prompt = ("Use the exact same cartoon characters from the reference sheet (same faces, hair, beard, glasses, "
+              "body shapes and clothes, same 3D animation style). New scene: " + shot["scene"] + " " + spec["style"])
+    body = {"prompt": prompt, "image_urls": [data_uri(cast)], "aspect_ratio": "9:16", "num_images": 1,
+            "output_format": "jpeg"}
+    out = run(spec.get("image_edit", "fal-ai/nano-banana/edit"), body, 300)
+    dl(out["images"][0]["url"], dest)
+    return dest
+
+
+def clip(spec, shot, b):
+    dest = b + "/%s.mp4" % shot["id"]
+    if os.path.exists(dest):
+        return "kept"
+    kf = b + "/%s.jpg" % shot["id"]
+    body = {"prompt": shot["motion"] + ". " + spec["motion_style"], "image_url": data_uri(kf),
+            "resolution": "720p", "aspect_ratio": "9:16", "enable_prompt_expansion": False,
+            "seed": 1234 + sum(map(ord, shot["id"]))}
+    out = run(spec["video_model"], body)
+    vurl = out["video"]["url"]
+    # ses efektleri: videoya bakarak uretir (konusma yok)
+    try:
+        a = run("fal-ai/mmaudio-v2", {"video_url": vurl, "prompt": shot["sfx"],
+                                     "negative_prompt": "speech, talking, words, singing, music",
+                                     "duration": 6, "num_steps": 25, "cfg_strength": 4.5}, 600)
+        dl(a["video"]["url"], dest)
+        return "ok+sfx"
+    except Exception as ex:
+        dl(vurl, dest)
+        return "ok (sfx failed: %s)" % str(ex)[:120]
+
+
+def esc(t):
+    return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
+
+
+def compose(spec, b):
+    parts = []
+    for i, s in enumerate(spec["shots"]):
+        src = b + "/%s.mp4" % s["id"]
+        if not os.path.exists(src):
+            continue
+        dur = s.get("dur", 4.6)
+        vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,setsar=1" % (W, H, W, H, FPS))
+        if s.get("caption"):
+            vf += (",drawtext=fontfile=%s:text='%s':fontsize=96:fontcolor=white:borderw=7:bordercolor=black@0.85:"
+                   "x=(w-text_w)/2:y=h*0.13" % (FONT, esc(s["caption"])))
+        out = b + "/part_%02d.mp4" % i
+        has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                                    "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip()
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src]
+        if not has_audio:
+            cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+        cmd += ["-t", str(dur), "-vf", vf, "-af", "aresample=44100,afade=t=out:st=%.2f:d=0.25" % (dur - 0.25),
+                "-map", "0:v:0", "-map", "0:a:0" if has_audio else "1:a:0",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "160k", "-ac", "2", out]
+        subprocess.run(cmd, check=True)
+        parts.append(out)
+    lst = b + "/parts.txt"
+    open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(p) for p in parts))
+    final = b + "/final.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-movflags", "+faststart", final], check=True)
+    # kapak: son sahnenin anahtar karesi
+    last = spec["shots"][spec.get("cover_shot", -1)]["id"]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", b + "/%s.jpg" % last, "-q:v", "2", b + "/cover.jpg"])
+    return final
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    ep = args[0].rstrip("/")
+    redo = set(args[1:])
+    spec = json.load(open(ep + "/skit.json"))
+    b = ep + "/build"
+    os.makedirs(b, exist_ok=True)
+    if not KEY:
+        sys.exit("FAL_KEY secret is missing")
+    for sid in redo:
+        for ext in (".jpg", ".mp4"):
+            p = b + "/" + sid + ext
+            if os.path.exists(p):
+                os.remove(p)
+    if "cast" in redo and os.path.exists(b + "/cast.jpg"):
+        os.remove(b + "/cast.jpg")
+    cast = cast_sheet(spec, b)
+    print("cast ok", flush=True)
+    rp = b + "/report.json"
+    rep = json.load(open(rp)) if os.path.exists(rp) else {}
+    import concurrent.futures as cf
+
+    def one(s):
+        for attempt in range(3):
+            try:
+                t0 = time.time()
+                keyframe(spec, s, b, cast)
+                r = clip(spec, s, b)
+                return "%s %.0fs" % (r, time.time() - t0)
+            except Exception as ex:
+                err = "%s: %s" % (type(ex).__name__, str(ex)[:300])
+                if "401" in err or "403" in err or "balance" in err.lower() or "locked" in err.lower():
+                    return "HATA " + err
+                time.sleep(10 * (attempt + 1))
+        return "HATA " + err
+
+    with cf.ThreadPoolExecutor(5) as ex:
+        for s, r in zip(spec["shots"], ex.map(one, spec["shots"])):
+            rep[s["id"]] = r
+            print(s["id"], r, flush=True)
+    json.dump(rep, open(rp, "w"), indent=1)
+    print("final:", compose(spec, b))
+
+
+if __name__ == "__main__":
+    main()

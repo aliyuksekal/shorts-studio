@@ -1,0 +1,51 @@
+{
+  "title": "Who's the real baby? 3 AM edition",
+  "series": "family-skit",
+  "video_model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo",
+  "style": "Stylized 3D animated family comedy movie still, soft cinematic lighting, expressive cartoon faces with big eyes, smooth stylized skin, high detail, warm cozy colors, vertical 9:16 composition, no text, no logos, no watermark.",
+  "motion_style": "Smooth expressive 3D cartoon animation, keep the characters' faces, beard, glasses and clothes exactly the same, no text",
+  "cast_prompt": "Character reference sheet of an original stylized 3D animated family of three, standing side by side, full body, front view, plain light grey studio background. On the left DAN: a big burly friendly man in his early 30s, very thick bushy black full beard, thick black eyebrows, messy short black hair, warm brown eyes, slightly chubby belly, plain heather-grey t-shirt, dark blue jeans, grey socks. In the middle MIA: a slim woman in her early 30s, long wavy chestnut-brown hair, round black thick-rimmed glasses, green eyes, cream knit sweater, black leggings. On the right LEO: a one-year-old baby boy sitting on the floor, huge round brown eyes, curly light-brown hair, chubby cheeks, light-blue footed pajamas with small white stars.",
+  "cover_shot": -1,
+  "shots": [
+    {
+      "id": "s01",
+      "scene": "Night, a dark cozy bedroom lit by blue moonlight through the window and a small warm night lamp. Baby LEO stands in his wooden crib holding the rail, crying loudly with his mouth wide open and big tears. A wall clock shows 3 o'clock.",
+      "motion": "the baby cries loudly and shakes the crib rail with both hands, slow camera push in",
+      "sfx": "baby crying loudly at night in a quiet bedroom, crib rattling",
+      "caption": "3:00 AM",
+      "dur": 4.2
+    },
+    {
+      "id": "s02",
+      "scene": "Same dark bedroom at night, medium shot of the big bed from the foot of the bed. DAN lies on his back under a blanket pretending to sleep, eyes squeezed shut but one eye secretly peeking open. MIA lies next to him, wide awake and exhausted, glasses on, staring at the ceiling.",
+      "motion": "Dan fakes exaggerated loud snoring with his chest rising and falling while peeking with one eye, Mia slowly turns her head and gives him an annoyed look",
+      "sfx": "man fake snoring loudly and exaggerated, baby crying in the background",
+      "caption": "HE'S \"ASLEEP\"",
+      "dur": 4.6
+    },
+    {
+      "id": "s03",
+      "scene": "Same dark bedroom at night. Exhausted MIA, messy hair and crooked glasses, stands next to the wooden crib and lifts crying baby LEO out of it.",
+      "motion": "Mia sighs, picks up the crying baby and gently rocks him in her arms, the baby slowly calms down, slow camera drift",
+      "sfx": "tired woman sighing, baby crying then calming down, soft rocking",
+      "caption": "EVERY. SINGLE. NIGHT.",
+      "dur": 4.6
+    },
+    {
+      "id": "s04",
+      "scene": "Same dark bedroom at night. MIA stands in the doorway holding sleeping baby LEO against her shoulder, frozen in shock, eyes wide behind her glasses and mouth open, staring toward the bed off-screen.",
+      "motion": "Mia stops dead and slowly drops her jaw in disbelief, camera slowly pushes in on her shocked face",
+      "sfx": "quiet room, a soft surprised gasp, comedic suspense",
+      "caption": "",
+      "dur": 3.2
+    },
+    {
+      "id": "s05",
+      "scene": "Same dark bedroom at night, the big bed seen from above. DAN is curled up in a fetal position like a baby, hugging a small plush teddy bear tightly, sucking his thumb, with a tiny baby blanket over him, sleeping blissfully with a happy smile.",
+      "motion": "Dan snuggles the teddy bear closer and sucks his thumb happily in his sleep, smiling, slow camera pull back",
+      "sfx": "man sleeping peacefully, soft happy baby-like mumbling, gentle snore",
+      "caption": "WHO'S THE REAL BABY?",
+      "dur": 5.0
+    }
+  ]
+}
