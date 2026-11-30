@@ -45,7 +45,7 @@ jobs:
       - name: Install
         run: |
           for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && break; sleep 20; done
-          pip install -q requests
+          pip install -q requests numpy pillow
 
       - name: Reuse files from the previous build (pay only for new ones)
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -57,6 +57,15 @@ jobs:
       - name: Generate
         env: { FAL_KEY: "${{ secrets.FAL_KEY }}" }
         run: python3 ai/skit.py "${{ steps.pick.outputs.ep }}" ${{ github.event.inputs.redo }}
+
+      - name: Save paid files even if a later step failed
+        if: failure()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"
+          (cd "$EP/build" && zip -q /tmp/build.zip *.jpg *.mp4 *.sfx.txt report.json -x "part_*" -x final.mp4 || true)
+          gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$ID" /tmp/build.zip --title "$ID (partial)" --notes "partial build" || true
 
       - name: Release (download link for phone)
         env: { GH_TOKEN: "${{ github.token }}" }
