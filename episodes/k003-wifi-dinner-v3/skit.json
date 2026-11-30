@@ -1,0 +1,105 @@
+{
+  "series": "family-skit",
+  "video_model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo",
+  "style": "Stylized 3D animated family comedy movie still, modern Seoul apartment, soft cinematic lighting, expressive cartoon faces, appealing natural Korean facial features (not caricatured), smooth stylized skin, high detail, warm cozy colors, vertical 9:16 composition, no text, no logos, no watermark.",
+  "motion_style": "Smooth expressive 3D cartoon animation, keep every character's face, hair and clothes exactly the same, no text",
+  "title": "Mom vs. phones at dinner",
+  "cast_file": "ai/cast/park_family.jpg",
+  "hook": "WHEN MOM IS DONE WITH PHONES",
+  "cover_shot": 4,
+  "shots": [
+    {
+      "id": "a01",
+      "scene": "WIDE SHOT of the same bright modern Seoul apartment dining room at night: warm pendant lamp over a wooden dining table full of Korean dishes (a steaming pot of kimchi stew in the middle, rice bowls, small side dishes), big window with city lights behind. MOM (SORA) in her pink apron proudly places the steaming pot in the center of the table, smiling wide. DAD, HANA and GRANDMA sit at the table, all looking down at their smartphones, ignoring her.",
+      "motion": "Mom puts the steaming pot down and opens her arms proudly with a big smile, nobody looks up, slow push in",
+      "sfx": "cheerful woman humming happily with closed mouth, pot placed on the table, phones tapping, quiet comedic music",
+      "caption": "",
+      "dur": 2.8,
+      "ss": 0.0
+    },
+    {
+      "id": "a02",
+      "scene": "EXTREME CLOSE-UP of MOM (SORA)'s face in the same bright modern Seoul apartment dining room at night: warm pendant lamp over a wooden dining table full of Korean dishes (a steaming pot of kimchi stew in the middle, rice bowls, small side dishes), big window with city lights behind: her proud smile is frozen, one eye twitching, a vein popping on her forehead, cartoon anger.",
+      "motion": "Mom's smile slowly freezes and her eye twitches angrily, tiny camera push in",
+      "sfx": "annoyed woman going hmph through her nose, a tense comedic string pluck",
+      "caption": "",
+      "dur": 2.2,
+      "ss": 0.0,
+      "refs": [
+        "a01"
+      ]
+    },
+    {
+      "id": "a03",
+      "scene": "CLOSE-UP from across the table in the same bright modern Seoul apartment dining room at night: warm pendant lamp over a wooden dining table full of Korean dishes (a steaming pot of kimchi stew in the middle, rice bowls, small side dishes), big window with city lights behind: DAD, HANA and GRANDMA side by side, faces lit blue by their phone screens, blank zombie stares, mouths slightly open, completely hypnotized.",
+      "motion": "the three keep staring at their phones like zombies, thumbs scrolling, blue light flickering on their faces",
+      "sfx": "phone notification pings, fast thumb tapping, a teenage girl giggling at her phone",
+      "caption": "",
+      "dur": 2.2,
+      "ss": 0.0,
+      "refs": [
+        "a01"
+      ]
+    },
+    {
+      "id": "a04",
+      "scene": "CLOSE-UP in the apartment hallway next to the dining room: MOM (SORA) alone, crouching beside a white Wi-Fi router with bright green blinking lights on a low shelf, her hand gripping its power cable, an evil mischievous grin on her face, cartoon villain energy.",
+      "motion": "Mom grins wickedly, then yanks the power cable out of the router and all its green lights instantly go dark",
+      "sfx": "sneaky evil female giggle, cable unplugged click, electronic power-down sound",
+      "caption": "",
+      "dur": 2.6,
+      "ss": 0.0,
+      "refs": [
+        "a01"
+      ]
+    },
+    {
+      "id": "a05",
+      "scene": "EXTREME CLOSE-UP of DAD (JUN)'s face in the same bright modern Seoul apartment dining room at night: warm pendant lamp over a wooden dining table full of Korean dishes (a steaming pot of kimchi stew in the middle, rice bowls, small side dishes), big window with city lights behind, lit by his phone, glasses reflecting a spinning loading circle, eyes going huge in horror, mouth dropping open, sweat drop on his forehead.",
+      "motion": "Dad's eyes go huge and his jaw drops in slow horror as he realizes the internet is gone",
+      "sfx": "a man gasping in horror, dramatic comedic sting",
+      "caption": "",
+      "dur": 2.0,
+      "ss": 0.0,
+      "refs": [
+        "a01"
+      ]
+    },
+    {
+      "id": "a06",
+      "scene": "EXTREME CLOSE-UP of teenage daughter HANA's face in the same bright modern Seoul apartment dining room at night: warm pendant lamp over a wooden dining table full of Korean dishes (a steaming pot of kimchi stew in the middle, rice bowls, small side dishes), big window with city lights behind, holding her phone, big cartoon tears bursting from her eyes, mouth wide open screaming in despair.",
+      "motion": "Hana bursts into dramatic tears and screams, shaking her phone in despair",
+      "sfx": "a teenage girl screaming and crying dramatically, comedic over-the-top wailing, no words",
+      "caption": "",
+      "dur": 2.0,
+      "ss": 0.0,
+      "refs": [
+        "a01"
+      ]
+    },
+    {
+      "id": "a07",
+      "scene": "CLOSE-UP of GRANDMA (HALMEONI) in the same bright modern Seoul apartment dining room at night: warm pendant lamp over a wooden dining table full of Korean dishes (a steaming pot of kimchi stew in the middle, rice bowls, small side dishes), big window with city lights behind, furious, angrily shaking her sparkly phone high in the air above her head, curly grey perm bouncing, face red with rage.",
+      "motion": "Grandma furiously shakes her phone in the air and smacks it with her palm",
+      "sfx": "an old woman grunting and grumbling angrily, phone being smacked, comedic",
+      "caption": "",
+      "dur": 2.0,
+      "ss": 0.0,
+      "refs": [
+        "a01"
+      ]
+    },
+    {
+      "id": "a08",
+      "scene": "WIDE SHOT of the same bright modern Seoul apartment dining room at night: warm pendant lamp over a wooden dining table full of Korean dishes (a steaming pot of kimchi stew in the middle, rice bowls, small side dishes), big window with city lights behind: in the background DAD, HANA and GRANDMA run in panic around the room holding their phones up to the ceiling searching for signal, while in the foreground MOM (SORA) sits calmly at the table eating kimchi stew with chopsticks, eyes closed, blissful smile.",
+      "motion": "the three run around in panic holding phones high in the background while mom in the foreground calmly eats a big bite and smiles blissfully, then laughs",
+      "sfx": "chaos of family panicking and groaning in the background, woman laughing happily and satisfied in the foreground, chopsticks and slurping",
+      "caption": "",
+      "dur": 4.0,
+      "ss": 0.0,
+      "refs": [
+        "a01"
+      ]
+    }
+  ]
+}

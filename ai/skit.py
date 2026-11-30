@@ -30,6 +30,10 @@ def cast_sheet(spec, b):
     dest = b + "/cast.jpg"
     if os.path.exists(dest):
         return dest
+    if spec.get("cast_file"):  # sabit aile: her bolumde ayni karakterler
+        import shutil
+        shutil.copy(os.path.join(os.path.dirname(HERE), spec["cast_file"]), dest)
+        return dest
     body = {"prompt": spec["cast_prompt"] + " " + spec["style"], "num_images": 1,
             "aspect_ratio": "16:9", "output_format": "jpeg"}
     out = run(spec.get("image_t2i", "fal-ai/nano-banana"), body, 300)
@@ -43,7 +47,15 @@ def keyframe(spec, shot, b, cast):
         return dest
     prompt = ("Use the exact same cartoon characters from the reference sheet (same faces, hair, beard, glasses, "
               "body shapes and clothes, same 3D animation style). New scene: " + shot["scene"] + " " + spec["style"])
-    body = {"prompt": prompt, "image_urls": [data_uri(cast)], "aspect_ratio": "9:16", "num_images": 1,
+    urls = [data_uri(cast)]
+    for r in shot.get("refs", []):
+        rp = b + "/%s.jpg" % r
+        if os.path.exists(rp):
+            urls.append(data_uri(rp))
+    if shot.get("refs"):
+        prompt += (" Keep the exact same room, furniture, table, food and lighting as in the additional reference "
+                   "image(s); only the camera angle and the action change.")
+    body = {"prompt": prompt, "image_urls": urls, "aspect_ratio": "9:16", "num_images": 1,
             "output_format": "jpeg"}
     out = run(spec.get("image_edit", "fal-ai/nano-banana/edit"), body, 300)
     dl(out["images"][0]["url"], dest)
@@ -119,7 +131,10 @@ def compose(spec, b):
         out = b + "/part_%02d.mp4" % i
         has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
                                     "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip()
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src]
+        if spec.get("hook"):
+            vf += (",drawtext=fontfile=%s:text='%s':fontsize=58:fontcolor=white:box=1:boxcolor=black@0.55:"
+                   "boxborderw=18:x=(w-text_w)/2:y=h*0.075" % (FONT, esc(spec["hook"])))
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", str(s.get("ss", 0)), "-i", src]
         if not has_audio:
             cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
         cmd += ["-t", str(dur), "-vf", vf, "-af", "aresample=44100,afade=t=out:st=%.2f:d=0.25" % (dur - 0.25),
@@ -176,7 +191,23 @@ def main():
                 time.sleep(10 * (attempt + 1))
         return "HATA " + err
 
-    with cf.ThreadPoolExecutor(5) as ex:
+    def kf(s):
+        for attempt in range(3):
+            try:
+                keyframe(spec, s, b, cast)
+                return "ok"
+            except Exception as ex:
+                err = str(ex)[:200]
+                time.sleep(5)
+        return "HATA " + err
+
+    first = [s for s in spec["shots"] if not s.get("refs")]
+    later = [s for s in spec["shots"] if s.get("refs")]
+    with cf.ThreadPoolExecutor(6) as ex:
+        for grp in (first, later):
+            for s, r in zip(grp, ex.map(kf, grp)):
+                print(s["id"], "keyframe", r, flush=True)
+    with cf.ThreadPoolExecutor(6) as ex:
         for s, r in zip(spec["shots"], ex.map(one, spec["shots"])):
             rep[s["id"]] = r
             print(s["id"], r, flush=True)
