@@ -41,6 +41,39 @@ def cast_sheet(spec, b):
     return dest
 
 
+def portraits(spec, b):
+    """Her karakter icin ayri, tek kisilik referans gorsel (kopya/karisma riskini azaltir)."""
+    out = {}
+    for cid, desc in spec.get("characters", {}).items():
+        dest = b + "/char_%s.jpg" % cid
+        fixed = spec.get("character_files", {}).get(cid)
+        if not os.path.exists(dest) and fixed:
+            import shutil
+            shutil.copy(os.path.join(os.path.dirname(HERE), fixed), dest)
+        if not os.path.exists(dest):
+            body = {"prompt": "Full-body character design of ONE single person only, front view, standing, plain light grey "
+                              "studio background, nobody else, no pets, no text. " + desc + " " + spec["style"],
+                    "num_images": 1, "aspect_ratio": "3:4", "output_format": "jpeg"}
+            r = run(spec.get("image_t2i", "fal-ai/nano-banana"), body, 300)
+            dl(r["images"][0]["url"], dest)
+        out[cid] = dest
+    return out
+
+
+def sets(spec, b):
+    """Bos mekan gorselleri (insansiz): her sahnede ayni oda."""
+    out = {}
+    for sid, desc in spec.get("sets", {}).items():
+        dest = b + "/set_%s.jpg" % sid
+        if not os.path.exists(dest):
+            body = {"prompt": "Empty location, no people, no characters, no text. " + desc + " " + spec["style"],
+                    "num_images": 1, "aspect_ratio": "9:16", "output_format": "jpeg"}
+            r = run(spec.get("image_t2i", "fal-ai/nano-banana"), body, 300)
+            dl(r["images"][0]["url"], dest)
+        out[sid] = dest
+    return out
+
+
 def keyframe(spec, shot, b, cast):
     dest = b + "/%s.jpg" % shot["id"]
     if os.path.exists(dest):
@@ -49,7 +82,18 @@ def keyframe(spec, shot, b, cast):
               "body shapes and clothes, same 3D animation style). " + spec.get("cast_rules", "") +
               " New scene: " + shot["scene"] + " Only the characters named in this scene appear, no other people, "
               "no strangers, no duplicates. Do not write any names or text in the image. " + spec["style"])
-    urls = [data_uri(cast)]
+    if isinstance(cast, dict):  # karakter portreleri: sadece sahnedekiler
+        who = shot.get("who", list(cast))
+        urls = [data_uri(cast[c]) for c in who]
+        names = ", ".join("reference image %d = %s" % (i + 1, spec["characters"][c].split(":")[0]) for i, c in enumerate(who))
+        prompt = prompt.replace("from the reference sheet", "from the reference images (%s)" % names)
+        prompt += " This image contains exactly %d %s, each appearing only once." % (len(who), "person" if len(who) == 1 else "people")
+        if shot.get("set"):
+            urls.append(data_uri(b + "/set_%s.jpg" % shot["set"]))
+            prompt += (" The last reference image is the empty location: place the scene in exactly that room "
+                       "(same furniture, table, window, colors and lighting).")
+    else:
+        urls = [data_uri(cast)]
     for r in shot.get("refs", []):
         rp = b + "/%s.jpg" % r
         if os.path.exists(rp):
@@ -116,6 +160,40 @@ def esc(t):
     return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%")
 
 
+def bars_crop(src):
+    """Ust/alt/yanlardaki duz renkli (siyah, gri, beyaz) bantlari bulup crop filtresi dondurur."""
+    import numpy as np
+    from PIL import Image
+    tmp = src + ".probe.png"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", src, "-frames:v", "1", tmp])
+    if not os.path.exists(tmp):
+        return ""
+    a = np.asarray(Image.open(tmp).convert("L"), dtype=np.float32)
+    os.remove(tmp)
+    h, w = a.shape
+
+    def flat(lines):
+        return lines.std(axis=1) < 4.0
+
+    rows, cols = flat(a), flat(a.T)
+    top = 0
+    while top < h // 3 and rows[top]:
+        top += 1
+    bot = h
+    while bot > h * 2 // 3 and rows[bot - 1]:
+        bot -= 1
+    left = 0
+    while left < w // 3 and cols[left]:
+        left += 1
+    right = w
+    while right > w * 2 // 3 and cols[right - 1]:
+        right -= 1
+    ch, cw = bot - top, right - left
+    if ch < h * 0.96 or cw < w * 0.96:
+        return "crop=%d:%d:%d:%d," % (cw // 2 * 2, ch // 2 * 2, left, top)
+    return ""
+
+
 def compose(spec, b):
     parts = []
     for i, s in enumerate(spec["shots"]):
@@ -124,7 +202,10 @@ def compose(spec, b):
             continue
         dur = s.get("dur", 4.6)
         z = s.get("zoom", 1.0)  # siyah bantli klipleri kirpmak icin
-        vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,setsar=1"
+        pre = bars_crop(src)
+        if pre:
+            print("  autocrop", s["id"], pre, flush=True)
+        vf = (pre + "scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,setsar=1"
               % (int(W * z) // 2 * 2, int(H * z) // 2 * 2, W, H, FPS))
         if s.get("caption"):
             fs = int(min(96, 960 / (0.47 * max(1, len(s["caption"])))))  # uzun yazilar ekrana sigsin
@@ -173,7 +254,8 @@ def main():
                 os.remove(p)
     if "cast" in redo and os.path.exists(b + "/cast.jpg"):
         os.remove(b + "/cast.jpg")
-    cast = cast_sheet(spec, b)
+    cast = portraits(spec, b) if spec.get("characters") else cast_sheet(spec, b)
+    sets(spec, b)
     print("cast ok", flush=True)
     rp = b + "/report.json"
     rep = json.load(open(rp)) if os.path.exists(rp) else {}

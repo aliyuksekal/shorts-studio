@@ -63,7 +63,7 @@ jobs:
         run: |
           EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"
           cp "$EP/build/final.mp4" "$ID.mp4"; cp "$EP/build/cover.jpg" cover.jpg
-          (cd "$EP/build" && zip -q /tmp/build.zip cast.jpg s*.jpg s*.mp4 s*.sfx.txt report.json)
+          (cd "$EP/build" && zip -q /tmp/build.zip *.jpg *.mp4 *.sfx.txt report.json -x "part_*" -x final.mp4 || true)
           { echo "Shots:"; echo '```'; cat "$EP/build/report.json"; echo '```'; } > notes.md
           gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
           gh release create "$ID" "$ID.mp4" cover.jpg /tmp/build.zip --title "$ID" --notes-file notes.md

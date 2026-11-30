@@ -1,0 +1,134 @@
+{
+  "series": "family-skit",
+  "video_model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo",
+  "style": "Stylized 3D animated family comedy movie still, modern Seoul apartment, soft cinematic lighting, expressive cartoon faces, appealing natural Korean facial features (not caricatured), smooth stylized skin, high detail, warm cozy colors, vertical 9:16 composition, no text, no logos, no watermark.",
+  "motion_style": "Smooth expressive 3D cartoon animation, keep every character's face, hair and clothes exactly the same, no text",
+  "hook": "WHEN MOM IS DONE WITH PHONES",
+  "title": "Mom vs. phones at dinner (v5)",
+  "characters": {
+    "jun": "JUN (the dad): slim tired Korean office worker in his early 40s, neat side-parted short black hair, thin rectangular black glasses, beige knit cardigan over a white shirt, grey slacks, holding a smartphone.",
+    "sora": "SORA (the mom): energetic Korean woman in her late 30s, black hair pulled up in a messy high bun held by a big tortoiseshell claw clip, NO bangs, forehead fully visible, gold hoop earrings, laugh lines, no glasses, pink apron over a navy t-shirt, black pants, grey house slippers.",
+    "hana": "HANA (the daughter): 15-year-old Korean girl, long straight black hair tied in a high ponytail that hangs down her back (not a bun), straight bangs, white wireless earbuds, oversized lavender hoodie, red plaid skirt, white sneakers, no glasses, holding a smartphone.",
+    "halmeoni": "HALMEONI (the grandma): tiny cheerful 75-year-old Korean grandmother, short tight curly grey perm, round face, colorful floral quilted vest over a purple shirt, wide beige pants, no glasses, holding a phone in a sparkly case."
+  },
+  "sets": {
+    "dining": "Bright modern Seoul apartment dining room at night, seen from the side: a wooden dining table for four with a steaming pot of kimchi stew in the middle, rice bowls and small Korean side dishes, four wooden chairs, a warm pendant lamp above the table, a big window with blurry city lights behind, a doorway to a hallway on the right with a white Wi-Fi router with green lights on a low shelf.",
+    "hall": "Apartment hallway at night next to the dining room: a low white shelf with a white Wi-Fi router with bright green lights and its power cable plugged into the wall, warm light, wooden floor."
+  },
+  "cast_rules": "Only the dad wears glasses. The mom always has a hair bun, no bangs and a pink apron; the daughter always has a long high ponytail, bangs and a lavender hoodie.",
+  "cover_shot": 4,
+  "shots": [
+    {
+      "id": "c01",
+      "who": [
+        "sora",
+        "jun",
+        "hana",
+        "halmeoni"
+      ],
+      "set": "dining",
+      "dur": 2.8,
+      "scene": "WIDE SHOT. the mom SORA stands at the head of the table proudly placing the steaming pot, big smile. Seated: the dad JUN on the left, the daughter HANA in the middle, the grandma HALMEONI on the right, all three staring down at their smartphones, ignoring her.",
+      "motion": "mom puts the steaming pot down and opens her arms proudly, nobody looks up, slow push in",
+      "sfx": "cheerful woman humming happily with closed mouth, pot placed on the table, phones tapping",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c02",
+      "who": [
+        "sora"
+      ],
+      "set": "dining",
+      "dur": 2.2,
+      "scene": "EXTREME CLOSE-UP of the mom SORA's face: her proud smile frozen, one eye twitching, an angry cartoon vein on her forehead.",
+      "motion": "her smile freezes and her eye twitches angrily, tiny push in",
+      "sfx": "annoyed woman going hmph through her nose, tense comedic pluck",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c03",
+      "who": [
+        "jun",
+        "hana",
+        "halmeoni"
+      ],
+      "set": "dining",
+      "dur": 2.2,
+      "scene": "CLOSE-UP from across the table: the dad JUN, the daughter HANA and the grandma HALMEONI sitting side by side, faces lit blue by their phone screens, blank zombie stares.",
+      "motion": "the three keep staring at their phones like zombies, thumbs scrolling, blue light flickering on their faces",
+      "sfx": "phone notification pings, fast thumb tapping, a teenage girl giggling at her phone",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c04",
+      "who": [
+        "sora"
+      ],
+      "set": "hall",
+      "dur": 2.6,
+      "scene": "CLOSE-UP: the mom SORA alone crouches next to the Wi-Fi router, gripping its power cable, evil mischievous grin.",
+      "motion": "she grins wickedly and yanks the power cable out, all the green router lights instantly go dark",
+      "sfx": "sneaky evil female giggle, cable unplugged click, electronic power-down sound",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c05",
+      "who": [
+        "jun"
+      ],
+      "set": "dining",
+      "dur": 2.0,
+      "scene": "EXTREME CLOSE-UP of the dad JUN's face lit by his phone, eyes huge in horror behind his glasses, jaw dropping, sweat drop on his forehead.",
+      "motion": "his eyes go huge and his jaw drops in slow horror",
+      "sfx": "a man gasping in horror, dramatic comedic sting",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c06",
+      "who": [
+        "hana"
+      ],
+      "set": "dining",
+      "dur": 2.0,
+      "scene": "CLOSE-UP of the daughter HANA (high ponytail, bangs, white earbuds, lavender hoodie) holding her phone, big cartoon tears bursting from her eyes, mouth wide open crying.",
+      "motion": "she bursts into dramatic tears and wails, shaking her phone in despair",
+      "sfx": "a teenage girl crying and wailing dramatically, comedic over-the-top, no words",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c07",
+      "who": [
+        "halmeoni"
+      ],
+      "set": "dining",
+      "dur": 2.0,
+      "scene": "CLOSE-UP of the grandma HALMEONI, furious, shaking her sparkly phone high above her head, face red with rage.",
+      "motion": "she furiously shakes her phone in the air and smacks it with her palm",
+      "sfx": "an old woman grunting and grumbling angrily, phone being smacked",
+      "caption": "",
+      "ss": 0.0
+    },
+    {
+      "id": "c08",
+      "who": [
+        "sora",
+        "jun",
+        "hana",
+        "halmeoni"
+      ],
+      "set": "dining",
+      "dur": 4.0,
+      "scene": "WIDE SHOT. Foreground: the mom SORA sits alone at the table calmly eating kimchi stew with chopsticks, eyes closed, blissful smile. Background by the window: the dad JUN, the daughter HANA and the grandma HALMEONI standing, holding their phones high toward the ceiling looking for signal with desperate faces.",
+      "motion": "mom calmly eats a big bite and smiles blissfully while the other three wave their phones desperately in the background",
+      "sfx": "family groaning in despair in the background, woman laughing happily in the foreground, chopsticks and slurping",
+      "caption": "",
+      "ss": 0.0
+    }
+  ]
+}
