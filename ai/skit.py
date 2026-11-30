@@ -87,8 +87,9 @@ def compose(spec, b):
         vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,setsar=1"
               % (int(W * z) // 2 * 2, int(H * z) // 2 * 2, W, H, FPS))
         if s.get("caption"):
-            vf += (",drawtext=fontfile=%s:text='%s':fontsize=96:fontcolor=white:borderw=7:bordercolor=black@0.85:"
-                   "x=(w-text_w)/2:y=h*0.13" % (FONT, esc(s["caption"])))
+            fs = int(min(96, 960 / (0.47 * max(1, len(s["caption"])))))  # uzun yazilar ekrana sigsin
+            vf += (",drawtext=fontfile=%s:text='%s':fontsize=%d:fontcolor=white:borderw=7:bordercolor=black@0.85:"
+                   "x=(w-text_w)/2:y=h*0.13" % (FONT, esc(s["caption"]), fs))
         out = b + "/part_%02d.mp4" % i
         has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
                                     "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip()
