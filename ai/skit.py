@@ -83,7 +83,9 @@ def compose(spec, b):
         if not os.path.exists(src):
             continue
         dur = s.get("dur", 4.6)
-        vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,setsar=1" % (W, H, W, H, FPS))
+        z = s.get("zoom", 1.0)  # siyah bantli klipleri kirpmak icin
+        vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,setsar=1"
+              % (int(W * z) // 2 * 2, int(H * z) // 2 * 2, W, H, FPS))
         if s.get("caption"):
             vf += (",drawtext=fontfile=%s:text='%s':fontsize=96:fontcolor=white:borderw=7:bordercolor=black@0.85:"
                    "x=(w-text_w)/2:y=h*0.13" % (FONT, esc(s["caption"])))
