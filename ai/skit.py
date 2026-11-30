@@ -45,8 +45,10 @@ def keyframe(spec, shot, b, cast):
     dest = b + "/%s.jpg" % shot["id"]
     if os.path.exists(dest):
         return dest
-    prompt = ("Use the exact same cartoon characters from the reference sheet (same faces, hair, beard, glasses, "
-              "body shapes and clothes, same 3D animation style). New scene: " + shot["scene"] + " " + spec["style"])
+    prompt = ("Use the exact same cartoon characters from the reference sheet (same faces, hairstyles, glasses, "
+              "body shapes and clothes, same 3D animation style). " + spec.get("cast_rules", "") +
+              " New scene: " + shot["scene"] + " Only the characters named in this scene appear, no other people, "
+              "no strangers, no duplicates. Do not write any names or text in the image. " + spec["style"])
     urls = [data_uri(cast)]
     for r in shot.get("refs", []):
         rp = b + "/%s.jpg" % r
