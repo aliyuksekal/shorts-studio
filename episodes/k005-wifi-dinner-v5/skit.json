@@ -112,19 +112,18 @@
       "ss": 0.0
     },
     {
-      "id": "d08",
+      "id": "d08b",
       "who": [
         "jun",
-        "hana",
         "halmeoni"
       ],
       "set": "dining",
       "dur": 2.6,
       "caption": "",
       "ss": 0.0,
-      "scene": "MEDIUM WIDE SHOT next to the big window: the dad JUN (glasses, beige cardigan), the daughter HANA (ponytail, lavender hoodie) and the grandma HALMEONI (curly grey perm, floral vest) stand side by side holding their phones high toward the ceiling searching for signal, desperate faces. Exactly three people, the mom is not in this shot.",
-      "motion": "the three wave their phones high in the air desperately, jumping and searching for signal",
-      "sfx": "family groaning and whining in despair, phones being waved, comedic"
+      "scene": "MEDIUM SHOT next to the big window: the dad JUN (glasses, beige cardigan, grey slacks) and the grandma HALMEONI (tiny old woman, curly GREY perm, colorful floral quilted vest over purple shirt, beige pants) stand side by side, both holding their phones high toward the ceiling searching for signal, desperate faces. Exactly two people: one man and one old grey-haired grandmother. No girl, no teenager.",
+      "motion": "the dad and the grandma wave their phones high in the air desperately, standing on tiptoes searching for signal",
+      "sfx": "a man and an old woman groaning and whining in despair, phones being waved, comedic"
     },
     {
       "id": "d09",
@@ -140,5 +139,5 @@
       "sfx": "woman laughing happily and satisfied, chopsticks clicking, slurping stew, faint family whining far away"
     }
   ],
-  "version": 3
+  "version": 4
 }
