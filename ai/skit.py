@@ -50,10 +50,36 @@ def keyframe(spec, shot, b, cast):
     return dest
 
 
+def sfx_only(shot, dest):
+    """Klip ayni kalir, sadece ses efektleri yeniden uretilir (cok ucuz)."""
+    silent = dest[:-4] + "_v.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", dest, "-an", "-c:v", "copy", silent], check=True)
+    a = run("fal-ai/mmaudio-v2", {"video_url": data_uri_video(silent), "prompt": shot["sfx"],
+                                 "negative_prompt": NEG, "duration": 6, "num_steps": 25, "cfg_strength": 4.5}, 600)
+    dl(a["video"]["url"], dest)
+    os.remove(silent)
+
+
+def data_uri_video(path):
+    import base64
+    return "data:video/mp4;base64," + base64.b64encode(open(path, "rb").read()).decode()
+
+
+NEG = "speech, talking, words, dialogue, singing, lyrics, music"
+
+
 def clip(spec, shot, b):
     dest = b + "/%s.mp4" % shot["id"]
+    tag = b + "/%s.sfx.txt" % shot["id"]
     if os.path.exists(dest):
+        old = open(tag).read() if os.path.exists(tag) else None
+        if (old is not None and old != shot["sfx"]) or (old is None and shot.get("resfx")):
+            sfx_only(shot, dest)
+            open(tag, "w").write(shot["sfx"])
+            return "sfx redone"
+        open(tag, "w").write(shot["sfx"])
         return "kept"
+    open(tag, "w").write(shot["sfx"])
     kf = b + "/%s.jpg" % shot["id"]
     body = {"prompt": shot["motion"] + ". " + spec["motion_style"], "image_url": data_uri(kf),
             "resolution": "720p", "aspect_ratio": "9:16", "enable_prompt_expansion": False,
@@ -63,7 +89,7 @@ def clip(spec, shot, b):
     # ses efektleri: videoya bakarak uretir (konusma yok)
     try:
         a = run("fal-ai/mmaudio-v2", {"video_url": vurl, "prompt": shot["sfx"],
-                                     "negative_prompt": "speech, talking, words, singing, music",
+                                     "negative_prompt": NEG,
                                      "duration": 6, "num_steps": 25, "cfg_strength": 4.5}, 600)
         dl(a["video"]["url"], dest)
         return "ok+sfx"

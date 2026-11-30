@@ -11,41 +11,52 @@
       "id": "s01",
       "scene": "Bright modern Seoul apartment dining room in the evening. MOM proudly places a big pot of steaming kimchi stew in the middle of a table full of colorful Korean side dishes and rice bowls, smiling widely with her arms open.",
       "motion": "Mom sets the steaming pot down and spreads her arms proudly, steam rising, slow camera push in",
-      "sfx": "pot placed on wooden table, sizzling stew, cheerful kitchen ambience",
-      "caption": "FAMILY DINNER TIME",
-      "dur": 4.0
+      "sfx": "happy woman humming a cheerful tune with her mouth closed, a proud satisfied sigh, pot placed on a wooden table, sizzling stew",
+      "caption": "DINNER IS READY!",
+      "dur": 4.0,
+      "resfx": true
     },
     {
       "id": "s02b",
       "scene": "Same dining room. DAD, the teenage DAUGHTER and GRANDMA sit around the dinner table, each staring down at their own smartphone with glowing screens lighting their faces, completely ignoring the food. MOM, without any phone, stands behind the table in her pink apron with her arms crossed, forced frozen smile and one twitching eyebrow, glaring at them.",
       "motion": "Dad, daughter and grandma keep scrolling their phones with blank faces while mom, arms crossed, slowly turns her forced smile into an angry glare, slow pan across the table",
-      "sfx": "phone notification sounds and tapping, awkward silence, a clock ticking",
-      "caption": "...HELLO??",
-      "dur": 4.6
+      "sfx": "woman sighing heavily, annoyed angry grumbling hmm sound with closed mouth, phone tapping and notification pings",
+      "caption": "NOBODY CARES...",
+      "dur": 4.6,
+      "resfx": true
     },
     {
-      "id": "s03",
-      "scene": "Hallway of the same apartment. MOM stands next to a white Wi-Fi router on a shelf, holding its power cable in her hand with an evil satisfied grin, the router lights glowing.",
-      "motion": "Mom grins mischievously and yanks the power cable out of the router, its lights go dark, quick push in on her face",
-      "sfx": "cable unplugged click, electronic power-down beep, dramatic comedic sting",
-      "caption": "PLAN B",
-      "dur": 3.8
-    },
-    {
-      "id": "s04",
-      "scene": "Same dining table. DAD and the teenage DAUGHTER look up from their phones in total panic, mouths wide open, holding their phones up toward the ceiling searching for signal.",
-      "motion": "Dad and daughter gasp in horror and wave their phones in the air searching for signal, then look at each other in shock",
-      "sfx": "shocked gasps, frantic phone tapping, comedic panic",
-      "caption": "NO WI-FI?!",
+      "id": "s03c",
+      "scene": "Close-up in the apartment hallway at night, nobody else around. MOM (SORA) alone, in her pink apron, crouches next to a white Wi-Fi router with glowing green lights on a low shelf, holding its power cable, with a sneaky mischievous grin, looking back over her shoulder toward the dining room.",
+      "motion": "Mom giggles sneakily, yanks the power cable out of the router and all the green lights on the router go dark, quick push in",
+      "sfx": "sneaky mischievous female giggle, plug pulled out click, electronic power-down sound",
+      "caption": "MOM TURNS OFF THE INTERNET",
       "dur": 4.2
     },
     {
-      "id": "s05",
-      "scene": "Same dining table. GRANDMA sits calmly, still happily scrolling her sparkly smartphone, now wearing cool black sunglasses, with a smug little smile while everyone else is frozen around her.",
-      "motion": "Grandma keeps scrolling calmly, then slowly lowers her sunglasses and winks at the camera with a smug smile",
-      "sfx": "calm phone scrolling, a cheeky wink sound effect, light comedic music sting",
-      "caption": "GRANDMA HAS UNLIMITED DATA",
-      "dur": 5.0
+      "id": "s04c",
+      "scene": "Dining table with Korean food. DAD, the teenage DAUGHTER HANA and GRANDMA sit staring at their smartphones in shock and anger, each phone screen showing a big red X icon, eyes wide, mouths open, eyebrows furious. MOM is not in the room.",
+      "motion": "Dad, Hana and Grandma gasp in shock, then angrily shake and tap their phones, Dad grabs his hair, Grandma bangs her phone on the table",
+      "sfx": "shocked gasps, then angry frustrated groans and short screams of a man, a teenage girl and an old woman, phones being shaken and tapped, no words",
+      "caption": "NO INTERNET!!!",
+      "dur": 4.4
+    },
+    {
+      "id": "s05c",
+      "scene": "Same dining table. Teenage daughter HANA lies with her head on the table crying dramatically with big comic tears, DAD hugs his phone to his chest sobbing with tears, GRANDMA furiously waves her phone in the air looking for signal.",
+      "motion": "Hana cries dramatically banging her fist on the table, Dad sobs hugging his phone, Grandma waves her phone around angrily, comedic over-the-top despair",
+      "sfx": "exaggerated comedic crying and sobbing of a teenage girl and a man, an old woman grunting angrily, no words",
+      "caption": "THE END OF THE WORLD",
+      "dur": 4.4
+    },
+    {
+      "id": "s06c",
+      "scene": "Same dining table. MOM (SORA) sits alone at the end of the table, happily eating kimchi stew with chopsticks, eyes closed, blissful satisfied smile, while in the blurry background Dad, Hana and Grandma are frozen in despair holding dead phones.",
+      "motion": "Mom eats a big bite of food with chopsticks, closes her eyes in bliss and laughs happily, family frozen sadly in the background",
+      "sfx": "woman laughing happily and satisfied, chopsticks clicking, slurping stew, gentle background sobbing",
+      "caption": "FINALLY... PEACE",
+      "dur": 4.8
     }
-  ]
+  ],
+  "version": 4
 }
