@@ -1,0 +1,51 @@
+{
+  "title": "Mom found the ultimate phone detox",
+  "series": "family-skit",
+  "video_model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo",
+  "style": "Stylized 3D animated family comedy movie still, modern Seoul apartment, soft cinematic lighting, expressive cartoon faces, appealing natural Korean facial features (not caricatured), smooth stylized skin, high detail, warm cozy colors, vertical 9:16 composition, no text, no logos, no watermark.",
+  "motion_style": "Smooth expressive 3D cartoon animation, keep every character's face, hair and clothes exactly the same, no text",
+  "cast_prompt": "Character reference sheet of an original stylized 3D animated Korean family of four, standing side by side, full body, front view, plain light grey studio background, appealing natural Korean features, not caricatured. From left to right: DAD (JUN): slim tired office worker in his early 40s, neat side-parted black hair, thin rectangular glasses, beige knit cardigan over white shirt, grey slacks, always holding a smartphone. MOM (SORA): energetic woman in her late 30s, sharp black chin-length bob haircut, determined eyebrows, pink apron over a navy t-shirt, black pants, house slippers. DAUGHTER (HANA): 15-year-old girl, long straight black hair with bangs, white wireless earbuds, oversized lavender hoodie, plaid skirt, holding a phone. GRANDMA (HALMEONI): tiny cheerful 75-year-old grandmother, short tight curly grey perm, round face, big smile, colorful floral quilted vest over a purple shirt, wide pants, holding a smartphone in a sparkly case.",
+  "cover_shot": -1,
+  "shots": [
+    {
+      "id": "s01",
+      "scene": "Bright modern Seoul apartment dining room in the evening. MOM proudly places a big pot of steaming kimchi stew in the middle of a table full of colorful Korean side dishes and rice bowls, smiling widely with her arms open.",
+      "motion": "Mom sets the steaming pot down and spreads her arms proudly, steam rising, slow camera push in",
+      "sfx": "pot placed on wooden table, sizzling stew, cheerful kitchen ambience",
+      "caption": "FAMILY DINNER TIME",
+      "dur": 4.0
+    },
+    {
+      "id": "s02",
+      "scene": "Same dining room. DAD, the teenage DAUGHTER and GRANDMA sit around the dinner table, each staring down at their own smartphone with glowing screens lighting their faces, completely ignoring the food. MOM stands behind them, smile frozen, eyebrow twitching.",
+      "motion": "Dad, daughter and grandma keep scrolling their phones with blank faces while mom's smile slowly turns into an angry glare, slow pan across the table",
+      "sfx": "phone notification sounds and tapping, awkward silence, a clock ticking",
+      "caption": "...HELLO??",
+      "dur": 4.6
+    },
+    {
+      "id": "s03",
+      "scene": "Hallway of the same apartment. MOM stands next to a white Wi-Fi router on a shelf, holding its power cable in her hand with an evil satisfied grin, the router lights glowing.",
+      "motion": "Mom grins mischievously and yanks the power cable out of the router, its lights go dark, quick push in on her face",
+      "sfx": "cable unplugged click, electronic power-down beep, dramatic comedic sting",
+      "caption": "PLAN B",
+      "dur": 3.8
+    },
+    {
+      "id": "s04",
+      "scene": "Same dining table. DAD and the teenage DAUGHTER look up from their phones in total panic, mouths wide open, holding their phones up toward the ceiling searching for signal.",
+      "motion": "Dad and daughter gasp in horror and wave their phones in the air searching for signal, then look at each other in shock",
+      "sfx": "shocked gasps, frantic phone tapping, comedic panic",
+      "caption": "NO WI-FI?!",
+      "dur": 4.2
+    },
+    {
+      "id": "s05",
+      "scene": "Same dining table. GRANDMA sits calmly, still happily scrolling her sparkly smartphone, now wearing cool black sunglasses, with a smug little smile while everyone else is frozen around her.",
+      "motion": "Grandma keeps scrolling calmly, then slowly lowers her sunglasses and winks at the camera with a smug smile",
+      "sfx": "calm phone scrolling, a cheeky wink sound effect, light comedic music sting",
+      "caption": "GRANDMA HAS UNLIMITED DATA",
+      "dur": 5.0
+    }
+  ]
+}

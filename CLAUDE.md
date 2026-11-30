@@ -71,3 +71,14 @@ Owner approved (2026-11-28) paid fal.ai clips for full-3D "what if" stories with
 - `.github/workflows/ai-video.yml` (push of `episodes/a*/spec.json`, or dispatch with `redo` shot ids): `ai/fal_clips.py` →
   `ai/compose.py` → Release `<id>` with MP4, cover.jpg and clips.zip (re-runs reuse clips.zip; only missing/redo shots are paid).
 - Cost ≈ $0.10 per 720p clip (Turbo). Keep prompts free of brands/logos; same `hero` text in every shot for consistency.
+
+## Family skits (separate channel, AI animated, no dialogue) — `episodes/k<NNN>-<slug>`
+Owner asked (2026-11-30) for Instagram-style AI-animated family comedy skits for new TikTok/Instagram/YouTube accounts.
+From k002 on the family is an original **Korean family** (Dad Jun, Mom Sora, teen daughter Hana, Grandma Halmeoni) — natural,
+appealing features, never caricatured. Humor comes from situations: current everyday family problems (phones, prices,
+homework, dieting, delivery apps, grandma's antics).
+- `skit.json`: `cast_prompt`, `style`, `motion_style`, `shots` (scene → keyframe, motion → clip, sfx → MMAudio, caption, dur, zoom).
+- `ai/skit.py` + `.github/workflows/skit.yml` (push of `episodes/k*/skit.json`, or dispatch with `redo` shot ids / `cast`):
+  nano-banana cast sheet + keyframes → Wan 2.2 turbo clips → MMAudio SFX → 1080×1920 final with Anton captions.
+  Release `<id>` + `previews` branch (keyframes, final.mp4, report) for review. ≈ $1 per 5-shot skit.
+- Mark posts as AI-generated on every platform.
