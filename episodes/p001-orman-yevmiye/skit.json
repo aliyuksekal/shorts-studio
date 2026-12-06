@@ -1,0 +1,72 @@
+{
+  "series": "promo",
+  "stage": "keyframes",
+  "video_model": "fal-ai/wan/v2.2-a14b/image-to-video/turbo",
+  "style": "Stylized 3D animated movie still in the same Pixar-like cartoon style as the reference character, big expressive eyes, soft cinematic lighting, rich detail, vertical 9:16 composition, no text, no logos, no watermark.",
+  "motion_style": "Smooth expressive 3D cartoon animation, keep the man's face, beard, cap and clothes exactly the same, no text",
+  "characters": {
+    "ali": "ALI: the exact cartoon man from the reference image - cheerful bearded man with big brown eyes, short dark trimmed beard with grey in it, navy blue baseball cap, black quilted puffer vest over a light grey sweater, black cargo pants, black-and-white high-top sneakers, black wristwatch."
+  },
+  "character_files": { "ali": "ai/cast/matali.jpg" },
+  "cast_rules": "The man always keeps his navy cap, his beard and his black quilted vest.",
+  "voices": [
+    { "id": "brian", "engine": "eleven", "voice": "Brian", "stability": 0.35, "style": 0.6, "speed": 0.95 },
+    { "id": "daniel", "engine": "eleven", "voice": "Daniel", "stability": 0.35, "style": 0.6, "speed": 0.95 },
+    { "id": "ahmet", "engine": "edge", "voice": "tr-TR-AhmetNeural", "rate": "-4%", "pitch": "-10Hz" }
+  ],
+  "narration": [
+    "DUR!",
+    "Sana bir hikâye anlatacağım... Benim hikâyem.",
+    "Ben bir kesimciyim. Hem ağaç keserim, hem işçi çalıştırırım.",
+    "Yevmiyeleri defterle kalemle tutmak tam bir işkenceydi.",
+    "Kim kaç gün geldi, kime ne ödendi, hep karışıyordu.",
+    "Ben de oturdum, telefonda kendi uygulamamı yazdım: Orman Yevmiye Defteri.",
+    "Aylarca kendi işimde kullandım. Eksiksiz olduğunu görünce, herkes faydalansın diye Google Play'e koydum.",
+    "Sen de indir, dene. Beğenmezsen eksiğini yaz, düzeltelim!"
+  ],
+  "cover_shot": 6,
+  "shots": [
+    {
+      "id": "s01", "who": ["ali"], "dur": 4.6,
+      "scene": "Dramatic close medium shot on a pure black background: the man looks straight into the camera with an intense serious face and thrusts one open palm toward the camera in a STOP gesture, hand big in the foreground, strong warm rim light from behind.",
+      "motion": "he pushes his open palm hard toward the camera in a stop gesture, then lowers it slowly and his face softens into a knowing smile, slight camera shake on the push",
+      "sfx": "deep cinematic boom impact, low whoosh, then quiet"
+    },
+    {
+      "id": "s02", "who": ["ali"], "dur": 4.5,
+      "scene": "Wide medium shot in a sunny mountain pine forest: the man in his cap with orange ear-protection muffs over it and work gloves, cutting a big pine trunk with a chainsaw, golden sawdust spraying, felled logs stacked behind him.",
+      "motion": "the chainsaw bites into the pine trunk, sawdust sprays in the sunlight, the saw vibrates, he leans in with strong focused effort",
+      "sfx": "loud chainsaw engine revving and cutting into wood, birds in the forest"
+    },
+    {
+      "id": "s03", "who": ["ali"], "dur": 3.9,
+      "scene": "Late afternoon in the forest: the man sits on a tree stump next to a log pile holding an old paper notebook full of messy scribbled numbers and a pencil, scratching his head under the cap, confused stressed face, crumpled paper balls on the ground around him.",
+      "motion": "he scribbles in the notebook, frowns, erases, then scratches his head in frustration",
+      "sfx": "pencil scribbling on paper, eraser rubbing, frustrated sigh through the nose, forest ambience"
+    },
+    {
+      "id": "s04", "who": ["ali"], "dur": 3.6,
+      "scene": "Funny shot in the windy forest: a gust of wind blows the loose pages of his paper notebook into the air, papers flying everywhere, the man reaching out in comic panic with wide eyes trying to grab them.",
+      "motion": "a strong gust blows the notebook pages away, papers flutter and swirl through the air, he grabs at them in panic and misses",
+      "sfx": "strong gust of wind, papers fluttering and flapping, comedic whoosh"
+    },
+    {
+      "id": "s05", "who": ["ali"], "dur": 4.8,
+      "scene": "Night inside a cozy small wooden house, warm lamp light: the man sits on a sofa leaning over his smartphone, typing with both thumbs, green and blue glowing lines of code on the screen reflecting on his focused face, a cup of tea on the table.",
+      "motion": "his thumbs type fast on the phone, the glowing code reflection flickers on his face, slow push in, he gives a small determined smile",
+      "sfx": "fast phone screen typing taps, soft clock ticking, quiet night room"
+    },
+    {
+      "id": "s06", "who": ["ali"], "dur": 6.4,
+      "scene": "Bright sunny day at the forest log yard: the man proudly holds his smartphone toward the camera showing the screen (a simple green ledger app with a list of rows, no readable text), big happy proud smile, stacked logs and a forestry truck behind him.",
+      "motion": "he turns the phone toward the camera proudly and nods with a big satisfied smile, sunlight through the pines",
+      "sfx": "cheerful success chime, birds singing, light forest breeze"
+    },
+    {
+      "id": "s07", "who": ["ali"], "dur": 4.2,
+      "scene": "Hero shot in the sunny pine forest by the log pile: the man grinning at the camera making the 'call me' hand gesture (thumb and little finger out) next to his face, other hand in his pocket, confident friendly pose.",
+      "motion": "he makes the call me hand gesture with a big grin, winks at the camera, then gives a thumbs up",
+      "sfx": "playful pop, cheerful whoosh, birds"
+    }
+  ]
+}

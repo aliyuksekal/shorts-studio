@@ -123,6 +123,27 @@ def data_uri_video(path):
     return "data:video/mp4;base64," + base64.b64encode(open(path, "rb").read()).decode()
 
 
+def narration(spec, b):
+    """Promo videolari icin Turkce anlatim: her satir ayri ses dosyasi (vo_<ses>_<NN>.mp3)."""
+    for v in spec.get("voices", []):
+        for i, line in enumerate(spec.get("narration", [])):
+            dest = b + "/vo_%s_%02d.mp3" % (v["id"], i)
+            if os.path.exists(dest):
+                continue
+            try:
+                if v["engine"] == "edge":
+                    subprocess.run(["edge-tts", "--voice", v["voice"], "--rate", v.get("rate", "-5%"),
+                                    "--pitch", v.get("pitch", "-8Hz"), "--text", line, "--write-media", dest], check=True)
+                else:
+                    body = {"text": line, "voice": v["voice"], "stability": v.get("stability", 0.4),
+                            "similarity_boost": 0.8, "style": v.get("style", 0.5), "speed": v.get("speed", 0.95)}
+                    out = run(v.get("model", "fal-ai/elevenlabs/tts/multilingual-v2"), body, 300)
+                    dl(out["audio"]["url"], dest)
+                print("voice", v["id"], i, "ok", flush=True)
+            except Exception as ex:
+                print("voice", v["id"], i, "HATA", str(ex)[:200], flush=True)
+
+
 NEG = "speech, talking, words, dialogue, singing, lyrics, music"
 
 
@@ -285,12 +306,16 @@ def main():
                 time.sleep(5)
         return "HATA " + err
 
+    narration(spec, b)
     first = [s for s in spec["shots"] if not s.get("refs")]
     later = [s for s in spec["shots"] if s.get("refs")]
     with cf.ThreadPoolExecutor(6) as ex:
         for grp in (first, later):
             for s, r in zip(grp, ex.map(kf, grp)):
                 print(s["id"], "keyframe", r, flush=True)
+    if spec.get("stage") == "keyframes":  # once sadece anahtar kareler (ucuz onizleme)
+        print("keyframes only, stopping", flush=True)
+        return
     with cf.ThreadPoolExecutor(6) as ex:
         for s, r in zip(spec["shots"], ex.map(one, spec["shots"])):
             rep[s["id"]] = r
