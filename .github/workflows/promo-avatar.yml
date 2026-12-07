@@ -26,7 +26,7 @@ jobs:
           test -f "$EP/avatar.json"; echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "id=$(basename "$EP")" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests edge-tts
+      - run: pip install -q requests edge-tts && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
       - name: Restore earlier outputs
         run: |
           EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"; mkdir -p "$EP/out"
