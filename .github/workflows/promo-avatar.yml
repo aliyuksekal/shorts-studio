@@ -27,10 +27,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests edge-tts
+      - name: Restore earlier outputs
+        run: |
+          EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"; mkdir -p "$EP/out"
+          git fetch -q origin promo-out && git archive FETCH_HEAD "$ID" | tar x -C /tmp && cp -n /tmp/"$ID"/* "$EP/out/" || true
+          ls "$EP/out"
       - name: Run
         env: { FAL_KEY: "${{ secrets.FAL_KEY }}" }
         run: python3 ai/promo_avatar.py "${{ steps.pick.outputs.ep }}"
       - name: Push outputs to promo-out branch
+        if: always()
         run: |
           EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"
           mkdir -p /tmp/po && cd /tmp/po && git init -q && git checkout -q -b promo-out

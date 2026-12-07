@@ -35,16 +35,26 @@ elif spec["stage"] == "dance":
         sys.exit("FAL_KEY missing")
     kf = out + "/start.jpg"
     if not os.path.exists(kf):
-        r = run("fal-ai/nano-banana/edit", {"prompt": spec["keyframe_prompt"], "image_urls": [data_uri(ep + "/" + spec["ref"])],
+        try:
+          r = run("fal-ai/nano-banana/edit", {"prompt": spec["keyframe_prompt"], "image_urls": [data_uri(ep + "/" + spec["ref"])],
                 "aspect_ratio": "9:16", "num_images": 1, "output_format": "jpeg"}, 300)
+        except Exception as ex:
+          open(out + "/error.txt", "w").write("keyframe " + repr(ex)[:4000]); raise
         open(kf, "wb").write(requests.get(r["images"][0]["url"], timeout=120).content)
         print("keyframe ok", flush=True)
     img = kf
     for i, move in enumerate(spec["moves"]):
         dest = "%s/dance_%02d.mp4" % (out, i)
+        if os.path.exists(dest):
+            img = "%s/last_%02d.jpg" % (out, i)
+            continue
         body = {"prompt": move + " " + spec["common"], "image_url": data_uri(img), "duration": str(spec.get("clip_dur", 10)),
                 "negative_prompt": "blur, distort, low quality, extra limbs, glasses, text, watermark, logo", "cfg_scale": 0.5}
-        r = run(spec.get("model", "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"), body, 1800)
+        try:
+            r = run(spec.get("model", "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"), body, 1800)
+        except Exception as ex:
+            open(out + "/error.txt", "w").write(repr(ex)[:4000])
+            raise
         open(dest, "wb").write(requests.get(r["video"]["url"], timeout=300).content)
         img = "%s/last_%02d.jpg" % (out, i)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.15", "-i", dest, "-frames:v", "1", "-q:v", "2", img], check=True)
