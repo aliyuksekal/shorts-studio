@@ -1,0 +1,40 @@
+name: Promo avatar (TTS + talking avatar)
+
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/p*/avatar.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promo-avatar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Pick episode
+        id: pick
+        run: |
+          EP=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'episodes/p*/avatar.json' | cut -d/ -f1-2 | sort -u | tail -1)
+          test -f "$EP/avatar.json"; echo "ep=$EP" >> "$GITHUB_OUTPUT"; echo "id=$(basename "$EP")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests edge-tts
+      - name: Run
+        env: { FAL_KEY: "${{ secrets.FAL_KEY }}" }
+        run: python3 ai/promo_avatar.py "${{ steps.pick.outputs.ep }}"
+      - name: Push outputs to promo-out branch
+        run: |
+          EP="${{ steps.pick.outputs.ep }}"; ID="${{ steps.pick.outputs.id }}"
+          mkdir -p /tmp/po && cd /tmp/po && git init -q && git checkout -q -b promo-out
+          git fetch -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" promo-out && git reset -q --soft FETCH_HEAD || true
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          mkdir -p "$ID" && cp "$GITHUB_WORKSPACE/$EP"/out/* "$ID"/
+          git add -A && git commit -q -m "out $ID $(date +%s)" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" promo-out

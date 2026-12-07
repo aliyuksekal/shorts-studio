@@ -1,0 +1,22 @@
+{
+ "stage": "tts",
+ "voice": "tr-TR-AhmetNeural",
+ "rate": "+0%",
+ "pitch": "-4Hz",
+ "lines": [
+  "Selam! Bugün sana Orman Yevmiye Defteri'ni adım adım anlatacağım.",
+  "Uygulamayı açınca seni bu ekran karşılıyor.",
+  "Önce çalıştığın bölmeyi ekle. Adını yaz, Bölme Ekle'ye bas.",
+  "Eklediğin bölmeye dokun, içine gir.",
+  "Şimdi çalışanlarını, adı ve günlük yevmiyesiyle tek tek kaydet.",
+  "Bütün ekip çalıştıysa, tek dokunuşla herkese yevmiye yaz.",
+  "Bir çalışana dokun. Kaç gün çalıştı, ne kadar alacağı var, hepsi burada.",
+  "Yarım gün de yazabilirsin. Üstten geçmiş bir tarih seçmek de serbest.",
+  "Verdiğin avansı yaz. Kalan alacağı uygulama kendisi hesaplar.",
+  "Hesap özetini WhatsApp'tan çalışana gönder, tartışma kalmasın.",
+  "Arada bir Yedek Al'a bas. Telefon değişse de kayıtların kaybolmaz.",
+  "Kübaj sekmesinde tomruğun çapını ve boyunu yaz, hacmi hemen görürsün.",
+  "Koyu mod, dil ve PIN kilidi de ayarlarda.",
+  "Google Play'de Orman Yevmiye Defteri yazman yeterli. İndir, dene. Beğenmezsen eksiğini yaz, düzeltelim!"
+ ]
+}
