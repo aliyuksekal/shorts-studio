@@ -47,6 +47,8 @@ elif spec["stage"] == "dance":
         dest = "%s/dance_%02d.mp4" % (out, i)
         if os.path.exists(dest):
             img = "%s/last_%02d.jpg" % (out, i)
+            if not os.path.exists(img):
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.15", "-i", dest, "-frames:v", "1", "-q:v", "2", img], check=True)
             continue
         body = {"prompt": move + " " + spec["common"], "image_url": data_uri(img), "duration": str(spec.get("clip_dur", 10)),
                 "negative_prompt": "blur, distort, low quality, extra limbs, glasses, text, watermark, logo", "cfg_scale": 0.5}
