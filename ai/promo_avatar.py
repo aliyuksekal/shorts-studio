@@ -61,3 +61,9 @@ elif spec["stage"] == "dance":
         img = "%s/last_%02d.jpg" % (out, i)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.15", "-i", dest, "-frames:v", "1", "-q:v", "2", img], check=True)
         print("clip", i, "ok", flush=True)
+
+elif spec["stage"] == "balance":
+    r = requests.get("https://api.fal.ai/v1/account/billing", params={"expand": "credits"},
+                     headers={"Authorization": "Key " + KEY}, timeout=60)
+    open(out + "/balance.json", "w").write(json.dumps({"status": r.status_code, "body": r.text[:2000]}))
+    print("balance", r.status_code)
