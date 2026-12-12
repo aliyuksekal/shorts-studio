@@ -12,110 +12,37 @@
   "f4": 0.039,
   "d1": 0.039,
   "d2": 0.039,
-  "d3": 0.039
+  "d3": 0.039,
+  "f5": 0.039,
+  "f6": 0.039,
+  "s01": 1.365
  },
  "tasks": [
   {
-   "name": "m1",
-   "type": "image",
-   "refs": [
-    "ref/him.jpg",
-    "ref/bg_street.jpg"
-   ],
-   "prompt": "The man from image 1 performing a rap verse, medium shot from the thighs up, right hand extended toward the camera with open palm, left hand raised at chest height, weight on one leg. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
-  },
-  {
-   "name": "m2",
-   "type": "image",
-   "refs": [
-    "ref/him.jpg",
-    "ref/bg_room.jpg"
-   ],
-   "prompt": "The man from image 1 performing, waist-up shot, right hand on his chest, left hand open to the side as if telling a story. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
-  },
-  {
-   "name": "m3",
-   "type": "image",
-   "refs": [
-    "ref/him.jpg",
-    "ref/bg_window.jpg"
-   ],
-   "prompt": "The man from image 1 performing, medium close-up from the chest up with both hands raised near chest level in an expressive rapper gesture, body turned slightly to the side. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
-  },
-  {
-   "name": "m4",
-   "type": "image",
-   "refs": [
-    "ref/him.jpg",
-    "ref/bg_street.jpg"
-   ],
-   "prompt": "The man from image 1 walking slowly toward the camera while performing, three-quarter shot from the knees up, one hand pointing forward, the other swinging naturally. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
-  },
-  {
-   "name": "f1",
+   "name": "f5",
    "type": "image",
    "refs": [
     "ref/her.jpg",
     "ref/bg_window.jpg"
    ],
-   "prompt": "The young woman from image 1 singing, waist-up shot, right hand raised gracefully with open fingers at shoulder height, left hand on her heart. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
+   "prompt": "The young woman from image 1 singing, waist-up shot, right hand raised gracefully at shoulder height with open fingers, left hand on her heart. Same stylized 3D animated-film young woman as image 1: same face, big brown eyes, short brown hair tied back with side strands, colorful puffer jacket, black top, black cargo pants. She wears NO hat and has NO beard or facial hair. Place her in the location of image 2. Cinematic 16:9 music-video frame, soft key light, warm rim light, shallow depth of field, rain atmosphere. Correct hands with five fingers, both hands visible and out of the pockets. Mouth open mid-song, soulful serious expression, eyes to the camera. No text, one person only."
   },
   {
-   "name": "f2",
+   "name": "f6",
    "type": "image",
    "refs": [
     "ref/her.jpg",
     "ref/bg_street.jpg"
    ],
-   "prompt": "The young woman from image 1 singing in the rain, three-quarter shot from the knees up, both arms slightly open with palms up. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
+   "prompt": "The young woman from image 1 singing in the rain, three-quarter shot from the knees up, both arms slightly open with palms up. Same stylized 3D animated-film young woman as image 1: same face, big brown eyes, short brown hair tied back with side strands, colorful puffer jacket, black top, black cargo pants. She wears NO hat and has NO beard or facial hair. Place her in the location of image 2. Cinematic 16:9 music-video frame, soft key light, warm rim light, shallow depth of field, rain atmosphere. Correct hands with five fingers, both hands visible and out of the pockets. Mouth open mid-song, soulful serious expression, eyes to the camera. No text, one person only."
   },
   {
-   "name": "f3",
-   "type": "image",
-   "refs": [
-    "ref/her.jpg",
-    "ref/bg_room.jpg"
-   ],
-   "prompt": "The young woman from image 1 singing, medium close-up from the chest up, one hand reaching gently toward the camera, the other near her collar. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
-  },
-  {
-   "name": "f4",
-   "type": "image",
-   "refs": [
-    "ref/her.jpg",
-    "ref/bg_window.jpg"
-   ],
-   "prompt": "The young woman from image 1 singing, three-quarter view from the side, turning her head to the camera, one hand lifted as if catching raindrops, the other relaxed. Same stylized 3D animated-film character as image 1: keep the face, eyes, hair, beard, cap and every piece of clothing exactly. Place them in the location of image 2. Cinematic 16:9 music-video frame, soft key light with a warm rim light, shallow depth of field, rain atmosphere. Anatomically correct hands with five fingers, both hands fully visible inside the frame and away from the pockets. Mouth open mid-song, soulful and serious expression, eyes to the camera. No text, no logo, one person only."
-  },
-  {
-   "name": "d1",
-   "type": "image",
-   "refs": [
-    "ref/him.jpg",
-    "ref/her.jpg",
-    "ref/bg_street.jpg"
-   ],
-   "prompt": "Wide shot: the man from image 1 and the young woman from image 2 walking side by side toward the camera down the rainy street, full bodies, serious cinematic mood. Keep both stylized 3D animated-film characters exactly as in images 1 and 2 (faces, hair, cap, clothes). Put them in the location of image 3. Cinematic 16:9 music-video frame, rainy evening atmosphere, warm rim light. Correct hands. No text, no logo, exactly two people."
-  },
-  {
-   "name": "d2",
-   "type": "image",
-   "refs": [
-    "ref/him.jpg",
-    "ref/her.jpg",
-    "ref/bg_window.jpg"
-   ],
-   "prompt": "The man from image 1 and the young woman from image 2 standing back to back, waist-up, heads turned slightly to the camera, melancholic. Keep both stylized 3D animated-film characters exactly as in images 1 and 2 (faces, hair, cap, clothes). Put them in the location of image 3. Cinematic 16:9 music-video frame, rainy evening atmosphere, warm rim light. Correct hands. No text, no logo, exactly two people."
-  },
-  {
-   "name": "d3",
-   "type": "image",
-   "refs": [
-    "ref/him.jpg",
-    "ref/her.jpg",
-    "ref/bg_street.jpg"
-   ],
-   "prompt": "The man from image 1 and the young woman from image 2 seen from behind, walking away down the rainy street toward the warm lights, full bodies. Keep both stylized 3D animated-film characters exactly as in images 1 and 2 (faces, hair, cap, clothes). Put them in the location of image 3. Cinematic 16:9 music-video frame, rainy evening atmosphere, warm rim light. Correct hands. No text, no logo, exactly two people."
+   "name": "s01",
+   "type": "omni",
+   "start": 21.6,
+   "end": 33.7,
+   "image": "key/m1.jpg",
+   "prompt": "The camera slowly pushes in. The man raps a melancholic song to the camera with serious, heartfelt emotion, like a real music video performance. His hands and arms keep moving naturally with the beat the whole time: first he reaches toward the camera, then brings one hand to his chest, then opens both palms, then points gently. Shoulders, head and body sway with the rhythm, natural blinking. He never holds a still pose. Rain keeps falling."
   }
  ]
 }
