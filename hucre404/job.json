@@ -39,26 +39,20 @@
   "b7": 0.35,
   "b8": 0.35,
   "s04b": 0,
-  "s04c": 0.63,
-  "s04d": 0.63
+  "s04c": 0,
+  "s04d": 0,
+  "s04e": 1.26
  },
  "tasks": [
   {
-   "name": "s04c",
+   "name": "s04e",
    "type": "omni",
+   "mix": true,
    "start": 55.6,
-   "end": 61.4,
-   "image": "key/f3.jpg",
-   "prompt": "The camera slowly pushes in, keeping the character framed from the waist up. The character sings a calm song. Hands move gently and naturally with the melody, head and shoulders sway with the rhythm."
-  },
-  {
-   "name": "s04d",
-   "type": "omni",
-   "start": 61.4,
    "end": 67.1,
-   "image": "key/f4.jpg",
+   "image": "key/f3.jpg",
    "prompt": "The camera slowly pushes in, keeping the character framed from the waist up. The character sings a calm song. Hands move gently and naturally with the melody, head and shoulders sway with the rhythm."
   }
  ],
- "run": 6
+ "run": 7
 }

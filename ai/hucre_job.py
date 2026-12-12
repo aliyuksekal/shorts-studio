@@ -38,7 +38,7 @@ def submit(t):
                 "aspect_ratio": "16:9", "num_images": 1, "output_format": "jpeg"}
     elif t["type"] == "omni":
         model = "bytedance/omnihuman/v2"
-        src = OUT + "vocals.mp3" if os.path.exists(OUT + "vocals.mp3") else D + "song.mp3"
+        src = OUT + "vocals.mp3" if os.path.exists(OUT + "vocals.mp3") and not t.get("mix") else D + "song.mp3"
         clip = "/tmp/%s.mp3" % t["name"]
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t["start"]), "-t", str(round(t["end"] - t["start"], 2)),
                         "-i", src, "-c:a", "libmp3lame", "-b:a", "192k", clip], check=True)
