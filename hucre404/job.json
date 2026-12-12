@@ -16,17 +16,182 @@
   "f5": 0.039,
   "f6": 0.039,
   "s01": 0,
-  "s01b": 1.365
+  "s01b": 1.365,
+  "s02": 1.26,
+  "s03": 1.05,
+  "s04": 1.26,
+  "s05": 1.155,
+  "s06": 1.26,
+  "s07": 0.945,
+  "s08": 0.945,
+  "s09": 1.155,
+  "s10": 1.365,
+  "s11": 1.05,
+  "s12": 1.26,
+  "s13": 1.26,
+  "s14": 1.155,
+  "b1": 0.35,
+  "b2": 0.35,
+  "b3": 0.35,
+  "b4": 0.35,
+  "b5": 0.35,
+  "b6": 0.35,
+  "b7": 0.35,
+  "b8": 0.35
  },
  "tasks": [
   {
-   "name": "s01b",
+   "name": "s02",
    "type": "omni",
-   "start": 21.6,
-   "end": 33.7,
+   "start": 33.7,
+   "end": 45.7,
+   "image": "key/m2.jpg",
+   "prompt": "The camera drifts slowly to the right, keeping the man framed from the waist up with both hands inside the frame. The man raps this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: hand on the chest, then opens the other palm as if explaining, then both hands turn outward, then a slow downward chop. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s03",
+   "type": "omni",
+   "start": 45.7,
+   "end": 55.6,
+   "image": "key/m3.jpg",
+   "prompt": "The camera holds steady with a slight handheld feel, keeping the man framed from the waist up with both hands inside the frame. The man raps this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: quick rhythmic hand accents, pointing to himself, then a sweeping motion to the side. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s04",
+   "type": "omni",
+   "start": 55.6,
+   "end": 67.1,
+   "image": "key/f5.jpg",
+   "prompt": "The camera slowly pushes in gently, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: one hand rises softly with the melody, then both hands come to her heart, then open outward. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s05",
+   "type": "omni",
+   "start": 67.1,
+   "end": 77.6,
+   "image": "key/f3.jpg",
+   "prompt": "The camera drifts slowly to the left, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: reaches gently toward the camera, then draws the hand back to her heart, then lets both hands flow down. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s06",
+   "type": "omni",
+   "start": 77.6,
+   "end": 89.4,
+   "image": "key/m4.jpg",
+   "prompt": "The camera slowly pulls back as he walks forward, keeping the man framed from the waist up with both hands inside the frame. The man raps this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: walks toward the camera while gesturing: points forward, opens both arms, touches his chest. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s07",
+   "type": "omni",
+   "start": 89.4,
+   "end": 97.7,
    "image": "key/m1.jpg",
-   "prompt": "The camera slowly pushes in. The man raps a melancholic song to the camera with serious, heartfelt emotion, like a real music video performance. His hands and arms keep moving naturally with the beat the whole time: first he reaches toward the camera, then brings one hand to his chest, then opens both palms, then points gently. Shoulders, head and body sway with the rhythm, natural blinking. He never holds a still pose. Rain keeps falling."
+   "prompt": "The camera moves in a slow gentle arc, keeping the man framed from the waist up with both hands inside the frame. The man raps this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: counting gestures on the fingers, then a flat open palm sweeping sideways, then a clenched fist near the chest. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s08",
+   "type": "omni",
+   "start": 97.7,
+   "end": 106.4,
+   "image": "key/m2.jpg",
+   "prompt": "The camera holds steady, keeping the man framed from the waist up with both hands inside the frame. The man raps this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: both palms up, then one hand points upward, then hand back on the chest. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s09",
+   "type": "omni",
+   "start": 106.4,
+   "end": 117.4,
+   "image": "key/f6.jpg",
+   "prompt": "The camera slowly pushes in, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: lifts her palms to catch the rain, then one hand sweeps across, then both arms open wide on the high notes. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s10",
+   "type": "omni",
+   "start": 117.4,
+   "end": 129.9,
+   "image": "key/f4.jpg",
+   "prompt": "The camera moves in a slow gentle arc, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: raises one hand as if releasing ashes into the wind, turns toward the camera, then both hands to her heart. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s11",
+   "type": "omni",
+   "start": 129.9,
+   "end": 139.6,
+   "image": "key/f5.jpg",
+   "prompt": "The camera holds steady with a slight handheld feel, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: soft wave-like arm movements following the melody, then an open palm toward the camera. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s12",
+   "type": "omni",
+   "start": 139.6,
+   "end": 150.7,
+   "image": "key/f3.jpg",
+   "prompt": "The camera slowly pulls back, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: both hands move outward gracefully, then one hand traces slowly down, then clasps near her chest. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s13",
+   "type": "omni",
+   "start": 150.7,
+   "end": 161.9,
+   "image": "key/f6.jpg",
+   "prompt": "The camera drifts slowly to the right, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: arms open and close with the phrases, one hand brushes her hair, then reaches forward. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "s14",
+   "type": "omni",
+   "start": 161.9,
+   "end": 172.0,
+   "image": "key/f4.jpg",
+   "prompt": "The camera slowly pushes in, keeping the young woman framed from the waist up with both hands inside the frame. The young woman sings this melancholic song with serious, heartfelt emotion like a real music video performance. Hands and arms keep moving naturally with the beat the whole time: a slow final gesture, one hand lifting then settling on her heart, eyes closing at the end. Shoulders, head and body sway with the rhythm, natural blinking and breathing. Never a frozen pose."
+  },
+  {
+   "name": "b1",
+   "type": "i2v",
+   "image": "ref/bg_street.jpg",
+   "prompt": "Slow dolly forward down the empty rainy alley, raindrops splashing on the cobblestones, window lights flickering. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
+  },
+  {
+   "name": "b2",
+   "type": "i2v",
+   "image": "key/d1.jpg",
+   "prompt": "Both characters walk slowly toward the camera side by side with natural steps and arm swing, serious faces. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
+  },
+  {
+   "name": "b3",
+   "type": "i2v",
+   "image": "key/d2.jpg",
+   "prompt": "Standing back to back, they breathe, slowly turn their heads to the camera, hands move naturally, camera orbits slightly. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
+  },
+  {
+   "name": "b4",
+   "type": "i2v",
+   "image": "ref/bg_table.jpg",
+   "prompt": "Slow push-in on the table, smoke curling upward, lamp light flickering softly. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
+  },
+  {
+   "name": "b5",
+   "type": "i2v",
+   "image": "key/d3.jpg",
+   "prompt": "Both characters walk away down the alley with natural steps, camera slowly rises. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
+  },
+  {
+   "name": "b6",
+   "type": "i2v",
+   "image": "key/m4.jpg",
+   "prompt": "The man walks slowly toward the camera in the rain, looks up at the sky, arms moving naturally. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
+  },
+  {
+   "name": "b7",
+   "type": "i2v",
+   "image": "key/f6.jpg",
+   "prompt": "The young woman closes her eyes, lifts her face to the rain and slowly opens her arms, camera circles gently. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
+  },
+  {
+   "name": "b8",
+   "type": "i2v",
+   "image": "ref/bg_window.jpg",
+   "prompt": "Rain streaming down behind the window, slow push-in, warm lamp glow. Cinematic music video, natural realistic movement, steady rain, faces and clothes stay exactly the same."
   }
  ],
- "run": 3
+ "run": 4
 }
