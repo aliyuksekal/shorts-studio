@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+      - run: pip install -q requests fal-client && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
       - name: Restore earlier outputs
         run: |
           mkdir -p hucre404/out
@@ -43,5 +43,6 @@ jobs:
           mkdir -p /tmp/po && cd /tmp/po && git init -q && git checkout -q -b hucre404-out
           git fetch -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" hucre404-out && git reset -q --hard FETCH_HEAD || true
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          rm -f ./*.req
           cp "$GITHUB_WORKSPACE"/hucre404/out/* . 2>/dev/null || true
           git add -A && git commit -q -m "out hucre404 $(date +%s)" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" hucre404-out

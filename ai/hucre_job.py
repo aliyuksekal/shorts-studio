@@ -2,6 +2,7 @@
 Butce siniri: job["cap"] USD (onceki harcamalar job["spent_before"]). Bitmis ciktilar tekrar uretilmez."""
 import base64, concurrent.futures as cf, json, math, os, subprocess, sys, time
 import requests
+import fal_client
 
 KEY = os.environ.get("FAL_KEY", "").strip()
 D = "hucre404/"; OUT = D + "out/"
@@ -41,10 +42,10 @@ def submit(t):
         clip = "/tmp/%s.mp3" % t["name"]
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t["start"]), "-t", str(round(t["end"] - t["start"], 2)),
                         "-i", src, "-c:a", "libmp3lame", "-b:a", "192k", clip], check=True)
-        body = {"image_url": uri(D + t["image"], "image/jpeg"), "audio_url": uri(clip, "audio/mpeg"), "prompt": t["prompt"]}
+        body = {"image_url": fal_client.upload_file(D + t["image"]), "audio_url": fal_client.upload_file(clip), "prompt": t["prompt"]}
     else:
         model = "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"
-        body = {"image_url": uri(D + t["image"], "image/jpeg"), "prompt": t["prompt"], "duration": "5",
+        body = {"image_url": fal_client.upload_file(D + t["image"]), "prompt": t["prompt"], "duration": "5",
                 "negative_prompt": "blur, distortion, extra limbs, extra fingers, text, watermark, logo, face change"}
     r = requests.post("https://queue.fal.run/" + model, headers=H, json=body, timeout=180)
     if r.status_code >= 400:
@@ -70,6 +71,8 @@ def run(t):
         raise RuntimeError("zaman asimi (istek kimligi saklandi)")
     res = requests.get(j["response_url"], headers=H, timeout=120)
     if res.status_code >= 400:
+        if res.status_code == 422:
+            os.remove(OUT + t["name"] + ".req")  # gecersiz girdi: video uretilmedi
         raise RuntimeError("result %s: %s" % (res.status_code, res.text[:600]))
     res = res.json()
     url = res["images"][0]["url"] if t["type"] == "image" else res["video"]["url"]
