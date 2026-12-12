@@ -1,9 +1,9 @@
-name: HUCRE404 lip sync test
+name: HUCRE404 klip
 
 on:
   push:
     branches: [main]
-    paths: ["hucre404/test.json"]
+    paths: ["hucre404/job.json"]
 
 permissions:
   contents: write
@@ -15,28 +15,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Separate vocals (free; falls back to the full mix)
-        continue-on-error: true
-        run: |
-          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q demucs==4.0.1 soundfile
-          python3 -m demucs --two-stems=vocals -n htdemucs --mp3 -o /tmp/sep hucre404/kadin.mp3 hucre404/erkek.mp3
-          mkdir -p hucre404/vocals
-          for n in kadin erkek; do cp /tmp/sep/htdemucs/$n/vocals.mp3 hucre404/vocals/$n.mp3; done
       - run: pip install -q requests
       - name: Restore earlier outputs
         run: |
           mkdir -p hucre404/out
-          git fetch -q origin hucre404-out && git show FETCH_HEAD:kadin.mp4 > hucre404/out/kadin.mp4 || rm -f hucre404/out/kadin.mp4
-          git show FETCH_HEAD:erkek.mp4 > hucre404/out/erkek.mp4 2>/dev/null || rm -f hucre404/out/erkek.mp4
+          git fetch -q origin hucre404-out && git archive FETCH_HEAD | tar x -C hucre404/out || true
+          rm -f hucre404/out/error.txt
+      - name: Separate vocals (free)
+        run: |
+          if grep -q '"omni"' hucre404/job.json && [ ! -f hucre404/out/vocals.mp3 ]; then
+            pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+            pip install -q demucs==4.0.1 soundfile
+            python3 -m demucs --two-stems=vocals -n htdemucs --mp3 -o /tmp/sep hucre404/song.mp3
+            cp /tmp/sep/htdemucs/song/vocals.mp3 hucre404/out/vocals.mp3
+          fi
       - name: Run
         env: { FAL_KEY: "${{ secrets.FAL_KEY }}" }
-        run: python3 ai/h3_lipsync.py
+        run: python3 ai/hucre_job.py
       - name: Push outputs to hucre404-out branch
         if: always()
         run: |
