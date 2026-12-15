@@ -3,12 +3,12 @@
  "prompt": "Dark melancholic Turkish boom-bap rap duet, 85 BPM, G minor, sad piano loop, soft strings, vinyl crackle, deep dusty drums, cinematic and haunting. Female vocal (opens the song and sings the chorus): silky, soft, breathy, intimate, slow legato with long held notes, lush hall reverb and long echo tail, sings the intro, the choruses and the bridge. Male vocal: low, heavy, calm, serious spoken-style rap with dense rhymes and unhurried flow, close and dry, raps the verses. Sung and rapped in Turkish with clear Turkish pronunciation.",
  "tasks": [
   {
-   "name": "m3a",
+   "name": "n1",
    "seed": 11,
    "duration": 215
   },
   {
-   "name": "m3b",
+   "name": "n2",
    "seed": 27,
    "duration": 215
   }
